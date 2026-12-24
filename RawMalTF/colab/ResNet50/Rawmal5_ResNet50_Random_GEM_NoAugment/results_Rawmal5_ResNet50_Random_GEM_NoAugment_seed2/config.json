@@ -1,0 +1,147 @@
+{
+  "script": "train.py v3.21",
+  "created": "2026-12-13T12:51:52",
+  "args": {
+    "protocol": "fixed",
+    "repeat": 0,
+    "fold": 0,
+    "inner_val": 0.15,
+    "manifest": "/content/image/master_dataset_manifest_seed2.csv",
+    "data_seed": 42,
+    "split_ratio": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "folds": 5,
+    "data_root": "/content/image",
+    "image": "gem",
+    "image_dir": "rawmal_gem",
+    "out_dir": "/content/drive/MyDrive/IA_Thesis_G5_V2/RawMalTF/colab/ResNet50/Rawmal5_ResNet50_Random_GEM_NoAugment/results_Rawmal5_ResNet50_Random_GEM_NoAugment_seed2",
+    "arch": "ResNet50",
+    "variant": "B0",
+    "weights": "imagenet",
+    "img_size": 256,
+    "src_size": 256,
+    "native": false,
+    "grad_accum": 1,
+    "batch_size": 16,
+    "dropout": 0.2,
+    "label_smoothing": 0.0,
+    "stochastic_depth": "off",
+    "class_weight": "balanced",
+    "loss": "ce",
+    "focal_gamma": 2.0,
+    "sampler": "none",
+    "aug": "1",
+    "aug_balance": 0,
+    "aug_cap": "largest",
+    "robust_eval": false,
+    "no_plots": false,
+    "epochs_1": 10,
+    "lr_1": 0.001,
+    "patience_1": 0,
+    "unfreeze_from": "conv5_block1",
+    "epochs_2": 30,
+    "lr_2": 0.0001,
+    "weight_decay": 0.01,
+    "patience_2": 0,
+    "seed": 2,
+    "mixed_precision": false,
+    "limit_per_split": 0,
+    "channels": 3,
+    "bits": 16
+  },
+  "manifest_sha256": "3e91648174cdd0394a536099b2ed4b0a70281d8142e61ea60142213ba699f30e",
+  "data": "manifest master_dataset_manifest_seed2.csv, column split",
+  "classes": [
+    "backdoor",
+    "downloader",
+    "dropper",
+    "virus",
+    "worm"
+  ],
+  "protocol": "fixed (split column)",
+  "sizes": {
+    "train": 5934,
+    "val": 1978,
+    "test": 1978
+  },
+  "train_counts": {
+    "backdoor": 1099,
+    "downloader": 1828,
+    "dropper": 144,
+    "virus": 1924,
+    "worm": 939
+  },
+  "class_weight": {
+    "backdoor": 1.0798908098271156,
+    "downloader": 0.6492341356673961,
+    "dropper": 8.241666666666667,
+    "virus": 0.6168399168399168,
+    "worm": 1.2638977635782747
+  },
+  "augmentation": {
+    "config": "1",
+    "desc": "100% g(0, 0) original",
+    "probs": {
+      "I": 1.0,
+      "H": 0.0,
+      "V": 0.0,
+      "R180": 0.0,
+      "R90": 0.0,
+      "R270": 0.0,
+      "T": 0.0,
+      "Tp": 0.0
+    },
+    "p4m": {
+      "I": [
+        0,
+        0
+      ],
+      "H": [
+        1,
+        0
+      ],
+      "V": [
+        1,
+        2
+      ],
+      "R180": [
+        0,
+        2
+      ],
+      "R90": [
+        0,
+        1
+      ],
+      "R270": [
+        0,
+        3
+      ],
+      "T": [
+        1,
+        1
+      ],
+      "Tp": [
+        1,
+        3
+      ]
+    },
+    "balance": null
+  },
+  "versions": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0"
+  },
+  "gpu": [
+    "/physical_device:GPU:0"
+  ],
+  "gpu_devices": [
+    {
+      "name": "NVIDIA L4",
+      "memory_mib": 23034
+    }
+  ],
+  "started_utc": "2026-12-13T12:51:50+00:00"
+}

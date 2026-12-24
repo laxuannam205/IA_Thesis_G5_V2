@@ -1,0 +1,27 @@
+train.py v3.21 | fixed (split column) | gray256 | ResNet50 | 256px | aug 1 | seed 3 | selected stage 2 epoch 15
+GPU NVIDIA L4, 23034 MiB | started 2026-12-12 19:03:33 UTC | finished 2026-12-12 19:14:17 UTC | 10.7 min
+
+                         n     Acc  BalAcc   P-mac   R-mac  F1-mac    F1-w     MCC   Kappa     AUC  PR-AUC
+val                   1978  0.9060  0.8255  0.8462  0.8255  0.8343  0.9050  0.8728  0.8728  0.9801  0.8831
+test                  1978  0.9034  0.8113  0.8689  0.8113  0.8327  0.9013  0.8691  0.8687  0.9779  0.8909
+test_logit_adjusted   1978  0.9034  0.8113  0.8689  0.8113  0.8327  0.9013  0.8691  0.8687  0.9759  0.8914
+
+              precision    recall  f1-score   support
+
+    backdoor     0.8915    0.8306    0.8600       366
+  downloader     0.8824    0.9245    0.9030       609
+     dropper     0.7241    0.4375    0.5455        48
+       virus     0.9332    0.9594    0.9462       641
+        worm     0.9132    0.9045    0.9088       314
+
+    accuracy                         0.9034      1978
+   macro avg     0.8689    0.8113    0.8327      1978
+weighted avg     0.9016    0.9034    0.9013      1978
+
+confusion matrix (rows = true, columns = predicted)
+            backdo  downlo  droppe   virus    worm
+backdoor       304      36       5      10      11
+downloader      17     563       3      15      11
+dropper          9      12      21       5       1
+virus            4      18       0     615       4
+worm             7       9       0      14     284

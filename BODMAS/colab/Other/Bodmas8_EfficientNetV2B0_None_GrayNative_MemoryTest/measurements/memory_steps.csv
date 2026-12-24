@@ -1,0 +1,38 @@
+image,H,W,pixels,mode,precision,device,first_step_s,step_s,status,peak_GB,step_GB,wall_s,error
+224 × 224 (input of the runs with resize),224,224,50176,stage1,float32,GPU,6.59,0.01,ok,0.12,0.096,33.1,
+median image of width 256,313,256,80128,stage1,float32,GPU,5.78,0.01,ok,0.077,0.053,30.4,
+median image of width 768,913,768,701184,stage1,float32,GPU,5.71,0.02,ok,0.85,0.826,30.5,
+median image of width 1024,1969,1024,2016256,stage1,float32,GPU,5.79,0.05,ok,0.428,0.404,31.2,
+95 % of the images (pixels),3737,1024,3826688,stage1,float32,GPU,6.4,0.1,ok,0.653,0.629,32.3,
+99 % of the images (pixels),12112,1024,12402688,stage1,float32,GPU,9.76,0.32,ok,1.959,1.935,34.8,
+largest of the images (pixels),88767,1024,90897408,stage1,float32,GPU,35.84,2.44,ok,9.235,9.211,64.5,
+224 × 224 (input of the runs with resize),224,224,50176,stage2,float32,GPU,8.41,0.03,ok,0.153,0.093,39.4,
+median image of width 256,313,256,80128,stage2,float32,GPU,9.03,0.03,ok,0.171,0.111,39.9,
+median image of width 768,913,768,701184,stage2,float32,GPU,8.03,0.05,ok,0.915,0.855,39.7,
+median image of width 1024,1969,1024,2016256,stage2,float32,GPU,8.5,0.1,ok,0.576,0.517,38.7,
+95 % of the images (pixels),3737,1024,3826688,stage2,float32,GPU,10.22,0.17,ok,0.998,0.938,41.6,
+99 % of the images (pixels),12112,1024,12402688,stage2,float32,GPU,14.46,0.52,ok,2.887,2.827,46.1,
+largest of the images (pixels),88767,1024,90897408,stage2,float32,GPU,,,out of memory,,,87.4,ResourceExhaustedError
+224 × 224 (input of the runs with resize),224,224,50176,stage1,mixed,GPU,5.83,0.03,ok,0.077,0.053,30.7,
+median image of width 256,313,256,80128,stage1,mixed,GPU,5.95,0.02,ok,0.078,0.054,29.7,
+median image of width 768,913,768,701184,stage1,mixed,GPU,6.4,0.02,ok,0.123,0.099,30.0,
+median image of width 1024,1969,1024,2016256,stage1,mixed,GPU,6.2,0.05,ok,0.248,0.224,30.0,
+95 % of the images (pixels),3737,1024,3826688,stage1,mixed,GPU,6.02,0.09,ok,0.452,0.428,30.6,
+99 % of the images (pixels),12112,1024,12402688,stage1,mixed,GPU,6.31,0.27,ok,1.212,1.188,32.0,
+largest of the images (pixels),88767,1024,90897408,stage1,mixed,GPU,19.37,2.03,ok,6.798,6.774,49.4,
+224 × 224 (input of the runs with resize),224,224,50176,stage2,mixed,GPU,10.45,0.03,ok,0.113,0.053,47.0,
+median image of width 256,313,256,80128,stage2,mixed,GPU,10.38,0.04,ok,0.126,0.065,45.1,
+median image of width 768,913,768,701184,stage2,mixed,GPU,10.05,0.04,ok,0.175,0.115,44.2,
+median image of width 1024,1969,1024,2016256,stage2,mixed,GPU,10.48,0.1,ok,0.315,0.255,44.1,
+95 % of the images (pixels),3737,1024,3826688,stage2,mixed,GPU,10.48,0.12,ok,0.522,0.462,44.2,
+99 % of the images (pixels),12112,1024,12402688,stage2,mixed,GPU,11.41,0.37,ok,1.587,1.526,47.2,
+largest of the images (pixels),88767,1024,90897408,stage2,mixed,GPU,27.69,2.68,ok,10.347,10.287,67.3,
+bisection,50439,1024,51649536,stage2,float32,GPU,34.33,2.24,ok,11.321,11.261,68.7,
+bisection,69603,1024,71273472,stage2,float32,GPU,,,out of memory,,,80.7,ResourceExhaustedError
+bisection,60021,1024,61461504,stage2,float32,GPU,36.93,2.62,ok,13.434,13.375,72.8,
+bisection,64812,1024,66367488,stage2,float32,GPU,,,out of memory,,,77.9,ResourceExhaustedError
+bisection,62416,1024,63913984,stage2,float32,GPU,,,out of memory,,,88.7,ResourceExhaustedError
+bisection,61218,1024,62687232,stage2,float32,GPU,,,out of memory,,,76.2,ResourceExhaustedError
+bisection,60619,1024,62073856,stage2,float32,GPU,,,out of memory,,,78.8,ResourceExhaustedError
+bisection,60320,1024,61767680,stage2,float32,GPU,38.17,2.62,ok,13.433,13.374,74.4,
+bisection,60469,1024,61920256,stage2,float32,GPU,37.28,,out of memory,,,82.4,ResourceExhaustedError

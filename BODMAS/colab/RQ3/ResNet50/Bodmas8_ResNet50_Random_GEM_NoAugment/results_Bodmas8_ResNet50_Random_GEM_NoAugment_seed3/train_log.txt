@@ -1,0 +1,184 @@
+/usr/bin/python3 -u /content/drive/MyDrive/IA_Thesis_G5_V2/code/train.py --protocol fixed --manifest /content/image/master_dataset_manifest_seed3.csv --data-root /content/image --image gem --image-dir bodmas_gem --aug-balance 0 --arch ResNet50 --seed 3 --out-dir /content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/RQ3/ResNet50/Bodmas8_ResNet50_Random_GEM_NoAugment/results_Bodmas8_ResNet50_Random_GEM_NoAugment_seed3
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797169504.821256   16468 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797169508.141343   16468 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+GPU: NVIDIA L4, 23034 MiB | started 2026-12-13 13:45:09 UTC
+[*] data: manifest master_dataset_manifest_seed3.csv, column split
+[*] fixed (split column): train 5661 | val 1887 | test 1886
+[*] class weight: backdoor=0.86, benign=1.24, downloader=3.17, dropper=15.72, ransomware=4.00, trojan=0.28, virus=8.32, worm=0.58
+[*] augmentation (train only): 1 = 100% g(0, 0) original
+
+--- Stage 1: head only, Adam lr=0.001 ---
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/10
+  [val] stage 1 epoch 1: macro-F1 0.5123 | loss 1.3496  <- best
+354/354 - 46s - 129ms/step - accuracy: 0.4051 - loss: 1.6792
+Epoch 2/10
+  [val] stage 1 epoch 2: macro-F1 0.6162 | loss 0.9242  <- best
+354/354 - 12s - 34ms/step - accuracy: 0.5600 - loss: 1.1529
+Epoch 3/10
+  [val] stage 1 epoch 3: macro-F1 0.4798 | loss 1.4093
+354/354 - 12s - 33ms/step - accuracy: 0.5985 - loss: 0.9724
+Epoch 4/10
+  [val] stage 1 epoch 4: macro-F1 0.5720 | loss 1.0204
+354/354 - 12s - 34ms/step - accuracy: 0.6038 - loss: 0.9197
+Epoch 5/10
+  [val] stage 1 epoch 5: macro-F1 0.6152 | loss 0.8844
+354/354 - 12s - 33ms/step - accuracy: 0.6204 - loss: 0.8321
+Epoch 6/10
+  [val] stage 1 epoch 6: macro-F1 0.5460 | loss 1.2483
+354/354 - 12s - 33ms/step - accuracy: 0.6349 - loss: 0.7088
+Epoch 7/10
+  [val] stage 1 epoch 7: macro-F1 0.6629 | loss 0.7351  <- best
+354/354 - 12s - 34ms/step - accuracy: 0.6555 - loss: 0.6645
+Epoch 8/10
+  [val] stage 1 epoch 8: macro-F1 0.6281 | loss 0.8527
+354/354 - 12s - 33ms/step - accuracy: 0.6660 - loss: 0.6182
+Epoch 9/10
+  [val] stage 1 epoch 9: macro-F1 0.6125 | loss 0.9869
+354/354 - 12s - 34ms/step - accuracy: 0.6665 - loss: 0.5870
+Epoch 10/10
+  [val] stage 1 epoch 10: macro-F1 0.6475 | loss 0.8846
+354/354 - 12s - 33ms/step - accuracy: 0.6760 - loss: 0.6162
+
+--- Stage 2: unfreeze from conv5_block1, AdamW lr=0.0001 cosine ---
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+  [val] stage 2 epoch 1: macro-F1 0.4614 | loss 1.1407
+354/354 - 45s - 128ms/step - accuracy: 0.5091 - loss: 1.2503
+Epoch 2/30
+  [val] stage 2 epoch 2: macro-F1 0.6078 | loss 0.8710
+354/354 - 14s - 40ms/step - accuracy: 0.5776 - loss: 0.9269
+Epoch 3/30
+  [val] stage 2 epoch 3: macro-F1 0.6312 | loss 0.9559
+354/354 - 14s - 41ms/step - accuracy: 0.6305 - loss: 0.7123
+Epoch 4/30
+  [val] stage 2 epoch 4: macro-F1 0.6009 | loss 0.7833
+354/354 - 14s - 40ms/step - accuracy: 0.6623 - loss: 0.5692
+Epoch 5/30
+  [val] stage 2 epoch 5: macro-F1 0.6714 | loss 0.6814  <- best
+354/354 - 14s - 41ms/step - accuracy: 0.6955 - loss: 0.4793
+Epoch 6/30
+  [val] stage 2 epoch 6: macro-F1 0.7582 | loss 0.6125  <- best
+354/354 - 14s - 40ms/step - accuracy: 0.7045 - loss: 0.4744
+Epoch 7/30
+  [val] stage 2 epoch 7: macro-F1 0.6623 | loss 0.7130
+354/354 - 14s - 40ms/step - accuracy: 0.7246 - loss: 0.3846
+Epoch 8/30
+  [val] stage 2 epoch 8: macro-F1 0.5722 | loss 1.1532
+354/354 - 14s - 40ms/step - accuracy: 0.7794 - loss: 0.2895
+Epoch 9/30
+  [val] stage 2 epoch 9: macro-F1 0.7163 | loss 0.6114
+354/354 - 14s - 40ms/step - accuracy: 0.8053 - loss: 0.2462
+Epoch 10/30
+  [val] stage 2 epoch 10: macro-F1 0.7358 | loss 0.6276
+354/354 - 14s - 40ms/step - accuracy: 0.8278 - loss: 0.2017
+Epoch 11/30
+  [val] stage 2 epoch 11: macro-F1 0.8135 | loss 0.5015  <- best
+354/354 - 14s - 41ms/step - accuracy: 0.8534 - loss: 0.1715
+Epoch 12/30
+  [val] stage 2 epoch 12: macro-F1 0.7949 | loss 0.5622
+354/354 - 14s - 40ms/step - accuracy: 0.8636 - loss: 0.1555
+Epoch 13/30
+  [val] stage 2 epoch 13: macro-F1 0.7645 | loss 0.6135
+354/354 - 14s - 40ms/step - accuracy: 0.8928 - loss: 0.1271
+Epoch 14/30
+  [val] stage 2 epoch 14: macro-F1 0.8373 | loss 0.4855  <- best
+354/354 - 14s - 40ms/step - accuracy: 0.9108 - loss: 0.1018
+Epoch 15/30
+  [val] stage 2 epoch 15: macro-F1 0.7926 | loss 0.5935
+354/354 - 14s - 40ms/step - accuracy: 0.9255 - loss: 0.0825
+Epoch 16/30
+  [val] stage 2 epoch 16: macro-F1 0.8386 | loss 0.5280  <- best
+354/354 - 14s - 40ms/step - accuracy: 0.9323 - loss: 0.0759
+Epoch 17/30
+  [val] stage 2 epoch 17: macro-F1 0.7894 | loss 0.6940
+354/354 - 14s - 40ms/step - accuracy: 0.9073 - loss: 0.1319
+Epoch 18/30
+  [val] stage 2 epoch 18: macro-F1 0.8278 | loss 0.5389
+354/354 - 14s - 40ms/step - accuracy: 0.9331 - loss: 0.0797
+Epoch 19/30
+  [val] stage 2 epoch 19: macro-F1 0.8287 | loss 0.5474
+354/354 - 14s - 40ms/step - accuracy: 0.9442 - loss: 0.0628
+Epoch 20/30
+  [val] stage 2 epoch 20: macro-F1 0.8101 | loss 0.5801
+354/354 - 14s - 40ms/step - accuracy: 0.9606 - loss: 0.0448
+Epoch 21/30
+  [val] stage 2 epoch 21: macro-F1 0.8584 | loss 0.5464  <- best
+354/354 - 15s - 41ms/step - accuracy: 0.9648 - loss: 0.0375
+Epoch 22/30
+  [val] stage 2 epoch 22: macro-F1 0.8404 | loss 0.6256
+354/354 - 14s - 40ms/step - accuracy: 0.9728 - loss: 0.0298
+Epoch 23/30
+  [val] stage 2 epoch 23: macro-F1 0.8499 | loss 0.6748
+354/354 - 14s - 40ms/step - accuracy: 0.9786 - loss: 0.0225
+Epoch 24/30
+  [val] stage 2 epoch 24: macro-F1 0.8605 | loss 0.7081  <- best
+354/354 - 14s - 40ms/step - accuracy: 0.9827 - loss: 0.0183
+Epoch 25/30
+  [val] stage 2 epoch 25: macro-F1 0.8485 | loss 0.7379
+354/354 - 14s - 40ms/step - accuracy: 0.9868 - loss: 0.0156
+Epoch 26/30
+  [val] stage 2 epoch 26: macro-F1 0.8502 | loss 0.7718
+354/354 - 14s - 40ms/step - accuracy: 0.9901 - loss: 0.0114
+Epoch 27/30
+  [val] stage 2 epoch 27: macro-F1 0.8478 | loss 0.7775
+354/354 - 14s - 40ms/step - accuracy: 0.9912 - loss: 0.0099
+Epoch 28/30
+  [val] stage 2 epoch 28: macro-F1 0.8523 | loss 0.7947
+354/354 - 14s - 40ms/step - accuracy: 0.9929 - loss: 0.0081
+Epoch 29/30
+  [val] stage 2 epoch 29: macro-F1 0.8498 | loss 0.8254
+354/354 - 14s - 40ms/step - accuracy: 0.9949 - loss: 0.0068
+Epoch 30/30
+  [val] stage 2 epoch 30: macro-F1 0.8493 | loss 0.8442
+354/354 - 14s - 40ms/step - accuracy: 0.9951 - loss: 0.0063
+[*] Selected: stage 2 epoch 24 (val macro-F1 0.8605)
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+[*] Logit adjustment: tau = 0.0 (val macro-F1 0.8605) -> test macro-F1 0.8456
+
+train.py v3.21 | fixed (split column) | gem | ResNet50 | 256px | aug 1 | seed 3 | selected stage 2 epoch 24
+GPU NVIDIA L4, 23034 MiB | started 2026-12-13 13:45:09 UTC | finished 2026-12-13 13:55:38 UTC | 10.5 min
+
+                         n     Acc  BalAcc   P-mac   R-mac  F1-mac    F1-w     MCC   Kappa     AUC  PR-AUC
+val                   1887  0.8802  0.8259  0.9092  0.8259  0.8605  0.8790  0.8327  0.8320  0.9682  0.8693
+test                  1886  0.8770  0.8125  0.8897  0.8125  0.8456  0.8760  0.8281  0.8275  0.9682  0.8693
+test_logit_adjusted   1886  0.8770  0.8125  0.8897  0.8125  0.8456  0.8760  0.8281  0.8275  0.9680  0.8694
+
+Malware detection (malware = positive, benign = negative)
+                         DR     FPR     FNR    Prec      F1     Acc     AUC
+val                  0.9912  0.0737  0.0088  0.9917  0.9915  0.9846  0.9958
+test                 0.9882  0.0737  0.0118  0.9917  0.9900  0.9820  0.9972
+test_logit_adjusted  0.9882  0.0737  0.0118  0.9917  0.9900  0.9820  0.9972
+
+              precision    recall  f1-score   support
+
+    backdoor     0.9544    0.9161    0.9348       274
+      benign     0.8980    0.9263    0.9119       190
+  downloader     0.8571    0.6486    0.7385        74
+     dropper     1.0000    0.7500    0.8571        16
+  ransomware     0.9153    0.9153    0.9153        59
+      trojan     0.8534    0.9033    0.8777       838
+       virus     0.7727    0.6071    0.6800        28
+        worm     0.8670    0.8329    0.8496       407
+
+    accuracy                         0.8770      1886
+   macro avg     0.8897    0.8125    0.8456      1886
+weighted avg     0.8776    0.8770    0.8760      1886
+
+confusion matrix (rows = true, columns = predicted)
+            backdo  benign  downlo  droppe  ransom  trojan   virus    worm
+backdoor       251       1       0       0       0      20       0       2
+benign           0     176       0       0       0      11       1       2
+downloader       1       2      48       0       0      23       0       0
+dropper          0       0       0      12       0       3       0       1
+ransomware       0       0       0       0      54       5       0       0
+trojan          11      10       8       0       5     757       4      43
+virus            0       2       0       0       0       5      17       4
+worm             0       5       0       0       0      63       0     339
+[+] Done after 10.5 min: /content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/RQ3/ResNet50/Bodmas8_ResNet50_Random_GEM_NoAugment/results_Bodmas8_ResNet50_Random_GEM_NoAugment_seed3

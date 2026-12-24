@@ -1,0 +1,221 @@
+{
+  "script": "train.py v3.21",
+  "created": "2026-12-13T04:28:50",
+  "args": {
+    "protocol": "fixed",
+    "repeat": 0,
+    "fold": 0,
+    "inner_val": 0.15,
+    "manifest": "/content/image/master_dataset_manifest_seed3.csv",
+    "data_seed": 42,
+    "split_ratio": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "folds": 5,
+    "data_root": "/content/image",
+    "image": "gray256",
+    "image_dir": "bodmas_gray256",
+    "out_dir": "/content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/Ablation/Bodmas8_EfficientNetV2B0_Random_Gray256_Augment/results_Bodmas8_EfficientNetV2B0_Random_Gray256_Augment_seed3",
+    "arch": "EfficientNetV2B0",
+    "variant": "B0",
+    "weights": "imagenet",
+    "img_size": 256,
+    "src_size": 256,
+    "native": false,
+    "grad_accum": 1,
+    "batch_size": 16,
+    "dropout": 0.2,
+    "label_smoothing": 0.0,
+    "stochastic_depth": "off",
+    "class_weight": "balanced",
+    "loss": "ce",
+    "focal_gamma": 2.0,
+    "sampler": "none",
+    "aug": "1",
+    "aug_balance": "mean",
+    "aug_cap": "largest",
+    "robust_eval": false,
+    "no_plots": false,
+    "epochs_1": 10,
+    "lr_1": 0.001,
+    "patience_1": 0,
+    "unfreeze_from": "block6a",
+    "epochs_2": 30,
+    "lr_2": 0.0001,
+    "weight_decay": 0.01,
+    "patience_2": 0,
+    "seed": 3,
+    "mixed_precision": false,
+    "limit_per_split": 0,
+    "channels": 1,
+    "bits": 8
+  },
+  "manifest_sha256": "16b08ba63a60d5bd105678ad10a535f6785529d4dab867f365acd09e615ba748",
+  "data": "manifest master_dataset_manifest_seed3.csv, column split",
+  "classes": [
+    "backdoor",
+    "benign",
+    "downloader",
+    "dropper",
+    "ransomware",
+    "trojan",
+    "virus",
+    "worm"
+  ],
+  "protocol": "fixed (split column)",
+  "sizes": {
+    "train": 11317,
+    "val": 1887,
+    "test": 1886
+  },
+  "train_counts": {
+    "backdoor": 824,
+    "benign": 2516,
+    "downloader": 1784,
+    "dropper": 360,
+    "ransomware": 1416,
+    "trojan": 2516,
+    "virus": 680,
+    "worm": 1221
+  },
+  "class_weight": {
+    "backdoor": 1.7167779126213591,
+    "benign": 0.5622515898251192,
+    "downloader": 0.7929512331838565,
+    "dropper": 3.9295138888888888,
+    "ransomware": 0.9990289548022598,
+    "trojan": 0.5622515898251192,
+    "virus": 2.0803308823529414,
+    "worm": 1.1585790335790336
+  },
+  "augmentation": {
+    "config": "1",
+    "desc": "100% g(0, 0) original",
+    "probs": {
+      "I": 1.0,
+      "H": 0.0,
+      "V": 0.0,
+      "R180": 0.0,
+      "R90": 0.0,
+      "R270": 0.0,
+      "T": 0.0,
+      "Tp": 0.0
+    },
+    "p4m": {
+      "I": [
+        0,
+        0
+      ],
+      "H": [
+        1,
+        0
+      ],
+      "V": [
+        1,
+        2
+      ],
+      "R180": [
+        0,
+        2
+      ],
+      "R90": [
+        0,
+        1
+      ],
+      "R270": [
+        0,
+        3
+      ],
+      "T": [
+        1,
+        1
+      ],
+      "Tp": [
+        1,
+        3
+      ]
+    },
+    "balance": {
+      "threshold": "mean",
+      "rule": "classes with fewer train images than the mean of the classes (707.6)",
+      "classes": [
+        "benign",
+        "downloader",
+        "dropper",
+        "ransomware",
+        "virus"
+      ],
+      "cap": "largest",
+      "limit": 2516,
+      "data_seed": 42,
+      "transforms": [
+        "R90",
+        "R180",
+        "R270",
+        "H",
+        "T",
+        "V",
+        "Tp"
+      ],
+      "skipped_identical": 0,
+      "per_class": {
+        "benign": {
+          "originals": 570,
+          "new_without_cap": 3990,
+          "new_allowed": 1946,
+          "cut": true,
+          "train_after": 2516,
+          "new_made": 1946
+        },
+        "downloader": {
+          "originals": 223,
+          "new_without_cap": 1561,
+          "new_allowed": 1561,
+          "cut": false,
+          "train_after": 1784,
+          "new_made": 1561
+        },
+        "dropper": {
+          "originals": 45,
+          "new_without_cap": 315,
+          "new_allowed": 315,
+          "cut": false,
+          "train_after": 360,
+          "new_made": 315
+        },
+        "ransomware": {
+          "originals": 177,
+          "new_without_cap": 1239,
+          "new_allowed": 1239,
+          "cut": false,
+          "train_after": 1416,
+          "new_made": 1239
+        },
+        "virus": {
+          "originals": 85,
+          "new_without_cap": 595,
+          "new_allowed": 595,
+          "cut": false,
+          "train_after": 680,
+          "new_made": 595
+        }
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0"
+  },
+  "gpu": [
+    "/physical_device:GPU:0"
+  ],
+  "gpu_devices": [
+    {
+      "name": "NVIDIA L4",
+      "memory_mib": 23034
+    }
+  ],
+  "started_utc": "2026-12-13T04:28:42+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "gpu": "Tesla T4, 15360 MiB",
+  "runtime_min": 11.9,
+  "source": "saved output of the Colab session that trained this run (kept copy of the run notebook): '[+] Done after 11.9 min: …/results_Bodmas_8_Random_Gray_224px_no_augment_seed1' and 'GPU: Tesla T4, 15360 MiB' in the same session",
+  "kept_copy": "Bodmas_8_Random_Gray_run_on_Colab_2026-12-11_before_update.ipynb",
+  "written": "2026-12-12"
+}

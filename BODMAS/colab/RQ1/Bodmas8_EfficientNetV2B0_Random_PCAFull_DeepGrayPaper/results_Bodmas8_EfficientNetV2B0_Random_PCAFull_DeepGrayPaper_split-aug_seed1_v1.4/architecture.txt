@@ -1,0 +1,14 @@
+train_deepgray.py v1.4 (from train.py v3.21) | EfficientNetV2B0 = keras.applications.EfficientNetV2B0 (Keras 3.15.1), include_top=False, weights imagenet, include_preprocessing=False | input 512 x 512 x 1 | 8 classes
+Polsani, Jiang & Liu (2024): Lambda -> Conv2D -> frozen EfficientNetV2B0 -> GlobalAveragePooling2D -> Dense 128 ReLU -> Dropout 0.3 -> Dense softmax
+
+layer                       type                              output   parameters     trained
+image                       InputLayer                     512x512x1            0           0
+gray_to_3                   Lambda                         512x512x3            0           0
+conv2d_input                Conv2D                         510x510x3           84          84
+efficientnetv2-b0           Functional                    16x16x1280    5,919,312           0
+avg_pool                    GlobalAveragePooling2D              1280            0           0
+dense_relu                  Dense                                128      163,968     163,968
+head_dropout                Dropout                              128            0           0
+pred                        Dense                                  8        1,032       1,032
+
+total parameters 6,084,396 | trained 165,084 (Conv2D and head) | backbone frozen for the whole training; its 15 stochastic-depth Dropout layers are set to rate 0 (--stochastic-depth off)

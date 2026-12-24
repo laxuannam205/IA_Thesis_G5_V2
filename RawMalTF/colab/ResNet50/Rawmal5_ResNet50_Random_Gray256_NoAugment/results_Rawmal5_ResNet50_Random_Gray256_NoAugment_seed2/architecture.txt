@@ -1,0 +1,26 @@
+train.py v3.21 | ResNet50 = keras.applications.ResNet50 (Keras 3.15.1), include_top=False, weights imagenet | input 256 x 256 x 3 | 5 classes
+The backbone is built by the Keras library; the table below is read from the built model.
+
+block            layers   output (HxWxC)   parameters  trained in stage 2  layer types
+input                 1        256x256x3            0                   0  1 InputLayer
+conv1                 4       128x128x64        9,728                   0  1 ZeroPadding2D, 1 Conv2D, 1 BatchNormalization, 1 Activation
+pool1                 2         64x64x64            0                   0  1 ZeroPadding2D, 1 MaxPooling2D
+conv2_block1         12        64x64x256       76,928                   0  4 Conv2D, 4 BatchNormalization, 3 Activation, 1 Add
+conv2_block2         10        64x64x256       71,552                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv2_block3         10        64x64x256       71,552                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv3_block1         12        32x32x512      383,232                   0  4 Conv2D, 4 BatchNormalization, 3 Activation, 1 Add
+conv3_block2         10        32x32x512      282,368                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv3_block3         10        32x32x512      282,368                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv3_block4         10        32x32x512      282,368                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv4_block1         12       16x16x1024    1,520,128                   0  4 Conv2D, 4 BatchNormalization, 3 Activation, 1 Add
+conv4_block2         10       16x16x1024    1,121,792                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv4_block3         10       16x16x1024    1,121,792                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv4_block4         10       16x16x1024    1,121,792                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv4_block5         10       16x16x1024    1,121,792                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv4_block6         10       16x16x1024    1,121,792                   0  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv5_block1         12         8x8x2048    6,054,912           6,034,432  4 Conv2D, 4 BatchNormalization, 3 Activation, 1 Add
+conv5_block2         10         8x8x2048    4,471,808           4,459,520  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+conv5_block3         10         8x8x2048    4,471,808           4,459,520  3 Conv2D, 3 BatchNormalization, 3 Activation, 1 Add
+
+head: GlobalAveragePooling2D (avg_pool) -> Dropout (head_dropout) -> Dense (pred), 10,245 parameters
+total parameters 23,597,957 | stage 1 trains the head only | stage 2 also trains the backbone from 'conv5_block1' on (14,953,472 backbone parameters); BatchNormalization layers stay frozen

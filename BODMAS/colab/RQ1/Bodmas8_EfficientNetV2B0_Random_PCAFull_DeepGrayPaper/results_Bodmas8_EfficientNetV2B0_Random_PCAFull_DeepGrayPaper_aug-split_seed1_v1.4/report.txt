@@ -1,0 +1,51 @@
+train_deepgray.py v1.4 | fixed, aug-split | gray | EfficientNetV2B0 | 512px | seed 1 | data seed 1 | selected epoch 15
+GPU NVIDIA L4, 23034 MiB | started 2026-12-14 09:58:58 UTC | finished 2026-12-14 10:54:39 UTC | 55.7 min
+
+Table 1 of the paper (test)
+            Accuracy  Precision   Recall       F1
+Macro         0.7389     0.7467   0.7420   0.7422
+Weighted                 0.7431   0.7389   0.7387
+
+Test subsets (v1.3; with aug-split a test image whose file has a version in train is a leak)
+                                     n      Acc   F1-mac
+file has a version in train       2056   0.7729   0.5054
+file has no version in train      1778   0.6997   0.4519
+original images                   2167   0.6894   0.6646
+p4m transforms                    1667   0.8032   0.5116
+
+                         n     Acc  BalAcc   P-mac   R-mac  F1-mac    F1-w     MCC   Kappa     AUC  PR-AUC
+val                   3834  0.7407  0.7442  0.7460  0.7442  0.7429  0.7393  0.7024  0.7016  0.9571  0.8270
+test                  3834  0.7389  0.7420  0.7467  0.7420  0.7422  0.7387  0.7002  0.6994  0.9574  0.8295
+test_logit_adjusted   3834  0.7389  0.7420  0.7467  0.7420  0.7422  0.7387  0.7002  0.6994  0.9574  0.8295
+
+Malware detection (malware = positive, benign = negative)
+                         DR     FPR     FNR    Prec      F1     Acc     AUC
+val                  0.9548  0.2442  0.0452  0.9580  0.9564  0.9257  0.9601
+test                 0.9633  0.2460  0.0367  0.9581  0.9607  0.9327  0.9636
+test_logit_adjusted  0.9633  0.2460  0.0367  0.9581  0.9607  0.9327  0.9636
+
+              precision    recall  f1-score   support
+
+    backdoor     0.6445    0.7451    0.6911       455
+      benign     0.7790    0.7540    0.7663       561
+  downloader     0.8971    0.8134    0.8532       461
+     dropper     0.8179    0.7058    0.7577       452
+  ransomware     0.8242    0.8702    0.8466       447
+      trojan     0.6377    0.5596    0.5961       604
+       virus     0.6996    0.7024    0.7010       252
+        worm     0.6738    0.7857    0.7255       602
+
+    accuracy                         0.7389      3834
+   macro avg     0.7467    0.7420    0.7422      3834
+weighted avg     0.7431    0.7389    0.7387      3834
+
+confusion matrix (rows = true, columns = predicted)
+            backdo  benign  downlo  droppe  ransom  trojan   virus    worm
+backdoor       339      14       2       2       5      19       1      73
+benign          15     423      10       9      37      36      17      14
+downloader       5      23     375      12       6      21      10       9
+dropper         23      15       3     319       7      45      24      16
+ransomware       6      21       1       5     389       6      13       6
+trojan          73      20      23      22      15     338       8     105
+virus            3      13       4      21       6      22     177       6
+worm            62      14       0       0       7      43       3     473

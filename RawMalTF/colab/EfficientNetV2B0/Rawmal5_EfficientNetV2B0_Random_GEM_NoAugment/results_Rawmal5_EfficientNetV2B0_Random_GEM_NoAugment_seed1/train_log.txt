@@ -1,0 +1,213 @@
+/usr/bin/python3 -u /content/drive/MyDrive/IA_Thesis_G5_V2/code/train.py --protocol fixed --manifest /content/image/master_dataset_manifest_seed1.csv --data-root /content/image --image gem --image-dir rawmal_gem --aug-balance 0 --arch EfficientNetV2B0 --seed 1 --out-dir /content/drive/MyDrive/IA_Thesis_G5_V2/RawMalTF/colab/EfficientNetV2B0/Rawmal5_EfficientNetV2B0_Random_GEM_NoAugment/results_Rawmal5_EfficientNetV2B0_Random_GEM_NoAugment_seed1
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797106869.522963    2263 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797106872.822781    2263 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+GPU: NVIDIA L4, 23034 MiB | started 2026-12-12 20:21:14 UTC
+[*] data: manifest master_dataset_manifest_seed1.csv, column split
+[*] fixed (split column): train 5934 | val 1978 | test 1978
+[*] class weight: backdoor=1.08, downloader=0.65, dropper=8.24, virus=0.62, worm=1.26
+[*] augmentation (train only): 1 = 100% g(0, 0) original
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/efficientnet_v2/efficientnetv2-b0_notop.h5
+
+[1m       0/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step
+[1m   49152/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:47[0m 4us/step
+[1m   81920/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:02[0m 5us/step
+[1m   98304/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:19[0m 6us/step
+[1m  147456/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:44[0m 4us/step
+[1m  196608/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:29[0m 4us/step
+[1m  245760/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:18[0m 3us/step
+[1m  294912/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:10[0m 3us/step
+[1m  360448/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:01[0m 3us/step
+[1m  442368/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m52s[0m 2us/step 
+[1m  540672/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m45s[0m 2us/step
+[1m  638976/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m40s[0m 2us/step
+[1m  770048/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m34s[0m 1us/step
+[1m  950272/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m29s[0m 1us/step
+[1m 1163264/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m24s[0m 1us/step
+[1m 1409024/24274472[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m21s[0m 1us/step
+[1m 1703936/24274472[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m17s[0m 1us/step
+[1m 2064384/24274472[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m15s[0m 1us/step
+[1m 2547712/24274472[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 1us/step
+[1m 3104768/24274472[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m10s[0m 0us/step
+[1m 3776512/24274472[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step 
+[1m 4587520/24274472[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m 5603328/24274472[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m 6864896/24274472[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m 8077312/24274472[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m 9093120/24274472[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m10190848/24274472[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m11747328/24274472[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m12738560/24274472[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m14008320/24274472[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m15663104/24274472[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m1s[0m 0us/step
+[1m16572416/24274472[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 0us/step
+[1m17776640/24274472[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 0us/step
+[1m19136512/24274472[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 0us/step
+[1m20250624/24274472[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 0us/step
+[1m21250048/24274472[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m22962176/24274472[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m24010752/24274472[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m24274472/24274472[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 0us/step
+
+--- Stage 1: head only, Adam lr=0.001 ---
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/10
+  [val] stage 1 epoch 1: macro-F1 0.6937 | loss 0.6510  <- best
+371/371 - 60s - 162ms/step - accuracy: 0.7223 - loss: 0.8949
+Epoch 2/10
+  [val] stage 1 epoch 2: macro-F1 0.7113 | loss 0.5648  <- best
+371/371 - 5s - 15ms/step - accuracy: 0.7877 - loss: 0.7003
+Epoch 3/10
+  [val] stage 1 epoch 3: macro-F1 0.7236 | loss 0.5445  <- best
+371/371 - 6s - 15ms/step - accuracy: 0.7981 - loss: 0.6344
+Epoch 4/10
+  [val] stage 1 epoch 4: macro-F1 0.7188 | loss 0.5074
+371/371 - 6s - 15ms/step - accuracy: 0.8128 - loss: 0.5973
+Epoch 5/10
+  [val] stage 1 epoch 5: macro-F1 0.7269 | loss 0.5113  <- best
+371/371 - 5s - 15ms/step - accuracy: 0.8195 - loss: 0.5813
+Epoch 6/10
+  [val] stage 1 epoch 6: macro-F1 0.7238 | loss 0.4857
+371/371 - 6s - 15ms/step - accuracy: 0.8259 - loss: 0.5475
+Epoch 7/10
+  [val] stage 1 epoch 7: macro-F1 0.7314 | loss 0.4843  <- best
+371/371 - 5s - 15ms/step - accuracy: 0.8231 - loss: 0.5358
+Epoch 8/10
+  [val] stage 1 epoch 8: macro-F1 0.7232 | loss 0.5199
+371/371 - 5s - 15ms/step - accuracy: 0.8313 - loss: 0.5161
+Epoch 9/10
+  [val] stage 1 epoch 9: macro-F1 0.7600 | loss 0.4074  <- best
+371/371 - 6s - 15ms/step - accuracy: 0.8298 - loss: 0.5142
+Epoch 10/10
+  [val] stage 1 epoch 10: macro-F1 0.7345 | loss 0.4725
+371/371 - 5s - 14ms/step - accuracy: 0.8377 - loss: 0.4977
+
+--- Stage 2: unfreeze from block6a, AdamW lr=0.0001 cosine ---
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+  [val] stage 2 epoch 1: macro-F1 0.7257 | loss 0.5102
+371/371 - 61s - 164ms/step - accuracy: 0.8256 - loss: 0.5604
+Epoch 2/30
+  [val] stage 2 epoch 2: macro-F1 0.7631 | loss 0.3828  <- best
+371/371 - 7s - 20ms/step - accuracy: 0.8664 - loss: 0.3974
+Epoch 3/30
+  [val] stage 2 epoch 3: macro-F1 0.7811 | loss 0.3371  <- best
+371/371 - 7s - 19ms/step - accuracy: 0.8869 - loss: 0.3015
+Epoch 4/30
+  [val] stage 2 epoch 4: macro-F1 0.7919 | loss 0.3352  <- best
+371/371 - 7s - 20ms/step - accuracy: 0.9159 - loss: 0.2160
+Epoch 5/30
+  [val] stage 2 epoch 5: macro-F1 0.7969 | loss 0.3480  <- best
+371/371 - 7s - 19ms/step - accuracy: 0.9355 - loss: 0.1504
+Epoch 6/30
+  [val] stage 2 epoch 6: macro-F1 0.8149 | loss 0.3384  <- best
+371/371 - 7s - 20ms/step - accuracy: 0.9560 - loss: 0.0989
+Epoch 7/30
+  [val] stage 2 epoch 7: macro-F1 0.8168 | loss 0.4100  <- best
+371/371 - 7s - 19ms/step - accuracy: 0.9756 - loss: 0.0592
+Epoch 8/30
+  [val] stage 2 epoch 8: macro-F1 0.7958 | loss 0.5010
+371/371 - 7s - 20ms/step - accuracy: 0.9837 - loss: 0.0412
+Epoch 9/30
+  [val] stage 2 epoch 9: macro-F1 0.8078 | loss 0.3728
+371/371 - 7s - 19ms/step - accuracy: 0.9703 - loss: 0.0881
+Epoch 10/30
+  [val] stage 2 epoch 10: macro-F1 0.8256 | loss 0.3970  <- best
+371/371 - 7s - 20ms/step - accuracy: 0.9863 - loss: 0.0389
+Epoch 11/30
+  [val] stage 2 epoch 11: macro-F1 0.8379 | loss 0.3937  <- best
+371/371 - 7s - 20ms/step - accuracy: 0.9953 - loss: 0.0147
+Epoch 12/30
+  [val] stage 2 epoch 12: macro-F1 0.8278 | loss 0.4608
+371/371 - 7s - 19ms/step - accuracy: 0.9953 - loss: 0.0131
+Epoch 13/30
+  [val] stage 2 epoch 13: macro-F1 0.8351 | loss 0.4863
+371/371 - 7s - 20ms/step - accuracy: 0.9954 - loss: 0.0127
+Epoch 14/30
+  [val] stage 2 epoch 14: macro-F1 0.8194 | loss 0.5064
+371/371 - 7s - 19ms/step - accuracy: 0.9993 - loss: 0.0026
+Epoch 15/30
+  [val] stage 2 epoch 15: macro-F1 0.8286 | loss 0.5534
+371/371 - 7s - 20ms/step - accuracy: 0.9992 - loss: 0.0033
+Epoch 16/30
+  [val] stage 2 epoch 16: macro-F1 0.8325 | loss 0.5906
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 4.1357e-04
+Epoch 17/30
+  [val] stage 2 epoch 17: macro-F1 0.8235 | loss 0.6046
+371/371 - 7s - 20ms/step - accuracy: 1.0000 - loss: 4.0352e-04
+Epoch 18/30
+  [val] stage 2 epoch 18: macro-F1 0.8238 | loss 0.6634
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 2.3354e-04
+Epoch 19/30
+  [val] stage 2 epoch 19: macro-F1 0.8246 | loss 0.6405
+371/371 - 7s - 20ms/step - accuracy: 1.0000 - loss: 1.3149e-04
+Epoch 20/30
+  [val] stage 2 epoch 20: macro-F1 0.8274 | loss 0.6413
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 1.0760e-04
+Epoch 21/30
+  [val] stage 2 epoch 21: macro-F1 0.8284 | loss 0.6494
+371/371 - 7s - 20ms/step - accuracy: 1.0000 - loss: 6.8802e-05
+Epoch 22/30
+  [val] stage 2 epoch 22: macro-F1 0.8295 | loss 0.6520
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 1.1103e-04
+Epoch 23/30
+  [val] stage 2 epoch 23: macro-F1 0.8245 | loss 0.6594
+371/371 - 7s - 20ms/step - accuracy: 1.0000 - loss: 5.3437e-05
+Epoch 24/30
+  [val] stage 2 epoch 24: macro-F1 0.8237 | loss 0.6659
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 5.2379e-05
+Epoch 25/30
+  [val] stage 2 epoch 25: macro-F1 0.8241 | loss 0.6692
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 3.6593e-05
+Epoch 26/30
+  [val] stage 2 epoch 26: macro-F1 0.8248 | loss 0.6707
+371/371 - 7s - 20ms/step - accuracy: 1.0000 - loss: 4.6447e-05
+Epoch 27/30
+  [val] stage 2 epoch 27: macro-F1 0.8246 | loss 0.6756
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 4.2608e-05
+Epoch 28/30
+  [val] stage 2 epoch 28: macro-F1 0.8264 | loss 0.6772
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 3.7643e-05
+Epoch 29/30
+  [val] stage 2 epoch 29: macro-F1 0.8242 | loss 0.6784
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 2.4925e-05
+Epoch 30/30
+  [val] stage 2 epoch 30: macro-F1 0.8252 | loss 0.6797
+371/371 - 7s - 19ms/step - accuracy: 1.0000 - loss: 3.2062e-05
+[*] Selected: stage 2 epoch 11 (val macro-F1 0.8379)
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+[*] Logit adjustment: tau = -0.75 (val macro-F1 0.8445) -> test macro-F1 0.8255
+
+train.py v3.21 | fixed (split column) | gem | EfficientNetV2B0 | 256px | aug 1 | seed 1 | selected stage 2 epoch 11
+GPU NVIDIA L4, 23034 MiB | started 2026-12-12 20:21:14 UTC | finished 2026-12-12 20:27:49 UTC | 6.6 min
+
+                         n     Acc  BalAcc   P-mac   R-mac  F1-mac    F1-w     MCC   Kappa     AUC  PR-AUC
+val                   1978  0.9070  0.8327  0.8440  0.8327  0.8379  0.9069  0.8743  0.8740  0.9836  0.8927
+test                  1978  0.9024  0.8426  0.8321  0.8426  0.8360  0.9034  0.8685  0.8681  0.9814  0.8920
+test_logit_adjusted   1978  0.9004  0.8086  0.8492  0.8086  0.8255  0.8992  0.8654  0.8646  0.9815  0.8916
+
+              precision    recall  f1-score   support
+
+    backdoor     0.8860    0.8497    0.8675       366
+  downloader     0.8798    0.9376    0.9078       609
+     dropper     0.5000    0.6042    0.5472        48
+       virus     0.9548    0.9236    0.9389       641
+        worm     0.9400    0.8981    0.9186       314
+
+    accuracy                         0.9024      1978
+   macro avg     0.8321    0.8426    0.8360      1978
+weighted avg     0.9056    0.9024    0.9034      1978
+
+confusion matrix (rows = true, columns = predicted)
+            backdo  downlo  droppe   virus    worm
+backdoor       311      35      11       8       1
+downloader      16     571       6      10       6
+dropper          5       9      29       2       3
+virus            9      26       6     592       8
+worm            10       8       6       8     282
+[+] Done after 6.6 min: /content/drive/MyDrive/IA_Thesis_G5_V2/RawMalTF/colab/EfficientNetV2B0/Rawmal5_EfficientNetV2B0_Random_GEM_NoAugment/results_Rawmal5_EfficientNetV2B0_Random_GEM_NoAugment_seed1

@@ -1,0 +1,25 @@
+{
+  "gpu": "Tesla T4",
+  "gpu_GB": 15.0,
+  "train_py": "train.py v3.16",
+  "images": 9434,
+  "limits": {
+    "float32": {
+      "max_height": 60320,
+      "max_pixels": 61767680,
+      "images_over": 4,
+      "share_over": 0.0004,
+      "over_per_class": {
+        "trojan": 4
+      }
+    },
+    "mixed": {
+      "max_height": 88767,
+      "max_pixels": 90897408,
+      "note": "every measured size fit",
+      "images_over": 0,
+      "share_over": 0.0,
+      "over_per_class": {}
+    }
+  }
+}

@@ -1,0 +1,34 @@
+train.py v3.21 | EfficientNetV2B0 = keras.applications.EfficientNetV2B0 (Keras 3.15.1), include_top=False, weights imagenet | input H x W x 1 at the stored size of every image (no resize), repeated on 3 channels by the layer gray_to_3 | 8 classes
+The backbone is built by the Keras library; the table below is read from the built model.
+
+block            layers   output (HxWxC)   parameters  trained in stage 2  layer types
+image                 1      NonexNonex1            0                   0  1 InputLayer
+gray                  1      NonexNonex3            0                   0  1 Concatenate
+rescaling             1      NonexNonex3            0                   0  1 Rescaling
+normalization         1      NonexNonex3            0                   0  1 Normalization
+stem                  3     NonexNonex32          992                   0  1 Conv2D, 1 BatchNormalization, 1 Activation
+block1a               3     NonexNonex16        4,672                   0  1 Conv2D, 1 BatchNormalization, 1 Activation
+block2a               5     NonexNonex32       11,648                   0  2 Conv2D, 2 BatchNormalization, 1 Activation
+block2b               7     NonexNonex32       41,600                   0  2 Conv2D, 2 BatchNormalization, 1 Activation, 1 Dropout, 1 Add
+block3a               5     NonexNonex48       43,712                   0  2 Conv2D, 2 BatchNormalization, 1 Activation
+block3b               7     NonexNonex48       93,120                   0  2 Conv2D, 2 BatchNormalization, 1 Activation, 1 Dropout, 1 Add
+block4a              13     NonexNonex96       36,108                   0  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply
+block4b              15     NonexNonex96       99,480                   0  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block4c              15     NonexNonex96       99,480                   0  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block5a              13    NonexNonex112      158,296                   0  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply
+block5b              15    NonexNonex112      200,732                   0  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block5c              15    NonexNonex112      200,732                   0  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block5d              15    NonexNonex112      200,732                   0  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block5e              15    NonexNonex112      200,732                   0  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block6a              13    NonexNonex192      254,812             248,668  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply
+block6b              15    NonexNonex192      574,512             564,528  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block6c              15    NonexNonex192      574,512             564,528  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block6d              15    NonexNonex192      574,512             564,528  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block6e              15    NonexNonex192      574,512             564,528  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block6f              15    NonexNonex192      574,512             564,528  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block6g              15    NonexNonex192      574,512             564,528  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+block6h              15    NonexNonex192      574,512             564,528  4 Conv2D, 3 BatchNormalization, 2 Activation, 1 DepthwiseConv2D, 1 GlobalAveragePooling2D, 1 Reshape, 1 Multiply, 1 Dropout, 1 Add
+top                   3   NonexNonex1280      250,880             245,760  1 Conv2D, 1 BatchNormalization, 1 Activation
+
+head: GlobalAveragePooling2D (avg_pool) -> Dropout (head_dropout) -> Dense (pred), 10,248 parameters
+total parameters 5,929,560 | stage 1 trains the head only | stage 2 also trains the backbone from 'block6a' on (4,446,124 backbone parameters); BatchNormalization layers stay frozen; the 15 stochastic-depth Dropout layers of the backbone are set to rate 0 (--stochastic-depth off)

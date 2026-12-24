@@ -1,0 +1,277 @@
+{
+  "script": "train_deepgray.py v1.4",
+  "based_on": "train.py v3.21",
+  "created": "2026-12-14T09:59:04",
+  "args": {
+    "order": "aug-split",
+    "class_counts": "paper",
+    "data_root": "/content/image",
+    "image": "gray",
+    "image_dir": "bodmas_pca_full",
+    "out_dir": "/content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/RQ1/Bodmas8_EfficientNetV2B0_Random_PCAFull_DeepGrayPaper/results_Bodmas8_EfficientNetV2B0_Random_PCAFull_DeepGrayPaper_aug-split_seed1_v1.4",
+    "data_seed": 1,
+    "split_ratio": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "weights": "imagenet",
+    "img_size": 512,
+    "src_size": 512,
+    "batch_size": 16,
+    "conv_kernel": 3,
+    "backbone_preprocessing": "off",
+    "dense": 128,
+    "dropout": 0.3,
+    "label_smoothing": 0.0,
+    "stochastic_depth": "off",
+    "class_weight": "none",
+    "aug_balance": "mean",
+    "aug_cap": "largest",
+    "epochs": 50,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "patience": 0,
+    "reduce_lr_patience": 2,
+    "reduce_lr_factor": 0.2,
+    "seed": 1,
+    "mixed_precision": false,
+    "no_plots": false,
+    "limit_per_split": 0,
+    "arch": "EfficientNetV2B0",
+    "channels": 1,
+    "bits": 8
+  },
+  "manifest_sha256": null,
+  "split_sha256": "989d31cff5f576edaf116c40f15df0b2fedcbd6edae690d1f239cdd3605713d1",
+  "data": "files cut down to the class counts of the paper, then augmentation of the whole set, then random split made by the script (ratio 0.6 / 0.2 / 0.2 inside every class, rows = file + transform, seed 1)",
+  "classes": [
+    "backdoor",
+    "benign",
+    "downloader",
+    "dropper",
+    "ransomware",
+    "trojan",
+    "virus",
+    "worm"
+  ],
+  "protocol": "fixed, aug-split",
+  "sizes": {
+    "train": 11504,
+    "val": 3834,
+    "test": 3834
+  },
+  "train_counts": {
+    "backdoor": 1365,
+    "benign": 1683,
+    "downloader": 1383,
+    "dropper": 1355,
+    "ransomware": 1342,
+    "trojan": 1812,
+    "virus": 758,
+    "worm": 1806
+  },
+  "class_weight": {
+    "backdoor": 1.0,
+    "benign": 1.0,
+    "downloader": 1.0,
+    "dropper": 1.0,
+    "ransomware": 1.0,
+    "trojan": 1.0,
+    "virus": 1.0,
+    "worm": 1.0
+  },
+  "augmentation": {
+    "order": "aug-split",
+    "order_desc": "augmentation of the whole set, then the split (the paper)",
+    "class_counts": "paper",
+    "selection": {
+      "backdoor": {
+        "files": 2274,
+        "kept": 2274
+      },
+      "benign": {
+        "files": 970,
+        "kept": 970
+      },
+      "downloader": {
+        "files": 529,
+        "kept": 529
+      },
+      "dropper": {
+        "files": 367,
+        "kept": 367
+      },
+      "ransomware": {
+        "files": 421,
+        "kept": 421
+      },
+      "trojan": {
+        "files": 15674,
+        "kept": 3020
+      },
+      "virus": {
+        "files": 192,
+        "kept": 192
+      },
+      "worm": {
+        "files": 5137,
+        "kept": 3010
+      }
+    },
+    "paper_counts": {
+      "trojan": 3020,
+      "worm": 3010,
+      "backdoor": 2275,
+      "dropper": 2259,
+      "ransomware": 2236,
+      "benign": 2805,
+      "downloader": 2305,
+      "virus": 1262
+    },
+    "balance": {
+      "threshold": "paper counts",
+      "rule": "classes with fewer images than their count in the paper (Figure 2)",
+      "classes": [
+        "backdoor",
+        "benign",
+        "downloader",
+        "dropper",
+        "ransomware",
+        "virus"
+      ],
+      "cap": "paper counts",
+      "limit": {
+        "trojan": 3020,
+        "worm": 3010,
+        "backdoor": 2275,
+        "dropper": 2259,
+        "ransomware": 2236,
+        "benign": 2805,
+        "downloader": 2305,
+        "virus": 1262
+      },
+      "data_seed": 1,
+      "transforms": [
+        "R90",
+        "R180",
+        "R270",
+        "H",
+        "T",
+        "V",
+        "Tp"
+      ],
+      "per_class": {
+        "backdoor": {
+          "originals": 2274,
+          "new_without_cap": 15918,
+          "new_allowed": 1,
+          "cut": true,
+          "target": 2275,
+          "train_after": 2275,
+          "new_made": 1
+        },
+        "benign": {
+          "originals": 970,
+          "new_without_cap": 6790,
+          "new_allowed": 1835,
+          "cut": true,
+          "target": 2805,
+          "train_after": 2805,
+          "new_made": 1835
+        },
+        "downloader": {
+          "originals": 529,
+          "new_without_cap": 3703,
+          "new_allowed": 1776,
+          "cut": true,
+          "target": 2305,
+          "train_after": 2305,
+          "new_made": 1776
+        },
+        "dropper": {
+          "originals": 367,
+          "new_without_cap": 2569,
+          "new_allowed": 1892,
+          "cut": true,
+          "target": 2259,
+          "train_after": 2259,
+          "new_made": 1892
+        },
+        "ransomware": {
+          "originals": 421,
+          "new_without_cap": 2947,
+          "new_allowed": 1815,
+          "cut": true,
+          "target": 2236,
+          "train_after": 2236,
+          "new_made": 1815
+        },
+        "virus": {
+          "originals": 192,
+          "new_without_cap": 1344,
+          "new_allowed": 1070,
+          "cut": true,
+          "target": 1262,
+          "train_after": 1262,
+          "new_made": 1070
+        }
+      }
+    },
+    "p4m": {
+      "I": [
+        0,
+        0
+      ],
+      "H": [
+        1,
+        0
+      ],
+      "V": [
+        1,
+        2
+      ],
+      "R180": [
+        0,
+        2
+      ],
+      "R90": [
+        0,
+        1
+      ],
+      "R270": [
+        0,
+        3
+      ],
+      "T": [
+        1,
+        1
+      ],
+      "Tp": [
+        1,
+        3
+      ]
+    },
+    "shared_files": {
+      "files_in_more_than_one_part": 2120,
+      "images_whose_file_is_in_train": {
+        "val": 2054,
+        "test": 2056
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0"
+  },
+  "gpu": [
+    "/physical_device:GPU:0"
+  ],
+  "gpu_devices": [
+    {
+      "name": "NVIDIA L4",
+      "memory_mib": 23034
+    }
+  ],
+  "started_utc": "2026-12-14T09:58:58+00:00"
+}

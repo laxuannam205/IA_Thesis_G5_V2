@@ -1,0 +1,39 @@
+train.py v3.21 | fixed (split column) | gray | EfficientNetV2B0 | 512px | aug 1 | seed 2 | selected stage 2 epoch 23
+GPU NVIDIA L4, 23034 MiB | started 2026-12-15 10:04:50 UTC | finished 2026-12-15 10:32:41 UTC | 27.8 min
+
+                         n     Acc  BalAcc   P-mac   R-mac  F1-mac    F1-w     MCC   Kappa     AUC  PR-AUC
+val                   1887  0.8755  0.8418  0.8264  0.8418  0.8337  0.8753  0.8282  0.8282  0.9674  0.8706
+test                  1886  0.8796  0.8148  0.8445  0.8148  0.8275  0.8791  0.8340  0.8339  0.9635  0.8526
+test_logit_adjusted   1886  0.8876  0.8090  0.8750  0.8090  0.8361  0.8868  0.8438  0.8436  0.9608  0.8566
+
+Malware detection (malware = positive, benign = negative)
+                         DR     FPR     FNR    Prec      F1     Acc     AUC
+val                  0.9876  0.0632  0.0124  0.9929  0.9903  0.9825  0.9962
+test                 0.9817  0.0579  0.0183  0.9934  0.9875  0.9777  0.9873
+test_logit_adjusted  0.9817  0.0526  0.0183  0.9940  0.9878  0.9783  0.9866
+
+              precision    recall  f1-score   support
+
+    backdoor     0.9345    0.9380    0.9362       274
+      benign     0.8524    0.9421    0.8950       190
+  downloader     0.7639    0.7432    0.7534        74
+     dropper     0.8462    0.6875    0.7586        16
+  ransomware     0.9123    0.8814    0.8966        59
+      trojan     0.8923    0.8699    0.8810       838
+       virus     0.6957    0.5714    0.6275        28
+        worm     0.8592    0.8845    0.8717       407
+
+    accuracy                         0.8796      1886
+   macro avg     0.8445    0.8148    0.8275      1886
+weighted avg     0.8795    0.8796    0.8791      1886
+
+confusion matrix (rows = true, columns = predicted)
+            backdo  benign  downlo  droppe  ransom  trojan   virus    worm
+backdoor       257       4       0       0       0      10       0       3
+benign           1     179       0       0       0       8       2       0
+downloader       0       0      55       0       0      18       0       1
+dropper          0       1       0      11       0       4       0       0
+ransomware       0       0       0       0      52       7       0       0
+trojan          17      15      15       2       4     729       2      54
+virus            0       5       0       0       0       6      16       1
+worm             0       6       2       0       1      35       3     360

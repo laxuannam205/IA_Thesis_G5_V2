@@ -1,0 +1,1430 @@
+/usr/bin/python3 -u /content/drive/MyDrive/IA_Thesis_G5_V2/code/train.py --protocol fixed --manifest /content/image/master_dataset_manifest_seed3.csv --data-root /content/image --image gray --image-dir bodmas_gray --native --batch-size 1 --grad-accum 16 --aug-balance 0 --arch EfficientNetV2B0 --seed 3 --out-dir /content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/Ablation/Bodmas8_EfficientNetV2B0_Random_GrayNative_NoAugment/results_Bodmas8_EfficientNetV2B0_Random_GrayNative_NoAugment_seed3
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797360732.472864    2524 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797360735.793412    2524 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[i] --native: mixed precision on (the largest images need it on a 15 GB GPU).
+[i] --native: XLA off (one compilation per image size otherwise); host and GPU memory every 200 steps in train_log.txt.
+GPU: NVIDIA L4, 23034 MiB | started 2026-12-15 18:52:17 UTC
+[*] native size: 3373 different sizes · width 32 – 1024 · height 96 – 88767 · pixels median 0.38 M, largest 90.90 M · no resize
+[*] data: manifest master_dataset_manifest_seed3.csv, column split
+[*] fixed (split column): train 5661 | val 1887 | test 1886
+[*] class weight: backdoor=0.86, benign=1.24, downloader=3.17, dropper=15.72, ransomware=4.00, trojan=0.28, virus=8.32, worm=0.58
+[*] augmentation (train only): 1 = 100% g(0, 0) original
+E0000 00:00:1797360742.433830    2524 util.cc:131] oneDNN supports DT_HALF only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/efficientnet_v2/efficientnetv2-b0_notop.h5
+
+[1m       0/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step
+[1m   49152/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:44[0m 4us/step
+[1m   81920/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:58[0m 5us/step
+[1m  131072/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:26[0m 4us/step
+[1m  163840/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:21[0m 3us/step
+[1m  212992/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:09[0m 3us/step
+[1m  262144/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:02[0m 3us/step
+[1m  327680/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m54s[0m 2us/step 
+[1m  409600/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m46s[0m 2us/step
+[1m  491520/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m41s[0m 2us/step
+[1m  589824/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m36s[0m 2us/step
+[1m  720896/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m31s[0m 1us/step
+[1m  884736/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m26s[0m 1us/step
+[1m 1081344/24274472[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m22s[0m 1us/step
+[1m 1294336/24274472[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m19s[0m 1us/step
+[1m 1572864/24274472[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m16s[0m 1us/step
+[1m 1900544/24274472[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 1us/step
+[1m 2334720/24274472[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m11s[0m 1us/step
+[1m 2842624/24274472[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m9s[0m 0us/step 
+[1m 3448832/24274472[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m8s[0m 0us/step
+[1m 4194304/24274472[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m6s[0m 0us/step
+[1m 5079040/24274472[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m5s[0m 0us/step
+[1m 6193152/24274472[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m 7569408/24274472[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m 8478720/24274472[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m 9650176/24274472[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m10878976/24274472[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m12025856/24274472[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m13156352/24274472[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m14434304/24274472[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m15712256/24274472[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m1s[0m 0us/step
+[1m16809984/24274472[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 0us/step
+[1m17907712/24274472[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 0us/step
+[1m19496960/24274472[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 0us/step
+[1m20234240/24274472[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 0us/step
+[1m21250048/24274472[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m22798336/24274472[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m23805952/24274472[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m24274472/24274472[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 0us/step
+
+--- Stage 1: head only, Adam lr=0.001 ---
+[*] gradient accumulation: one update per 16 steps = 16 images per update
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/10
+  [mem] stage 1 epoch 1 step 1: host RSS 2.29 GB, available 48.66 of 52.96 GB · GPU current 0.02 GB, peak 0.37 GB
+  [mem] stage 1 epoch 1 step 200: host RSS 2.90 GB, available 48.08 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 400: host RSS 2.98 GB, available 48.03 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 600: host RSS 3.01 GB, available 48.02 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 800: host RSS 3.04 GB, available 48.02 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 1000: host RSS 3.06 GB, available 48.02 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 1200: host RSS 3.08 GB, available 48.01 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 1400: host RSS 3.23 GB, available 47.86 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 1600: host RSS 3.25 GB, available 47.83 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 1800: host RSS 3.27 GB, available 47.81 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 2000: host RSS 3.29 GB, available 47.80 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 2200: host RSS 3.34 GB, available 47.78 of 52.96 GB · GPU current 0.02 GB, peak 3.58 GB
+  [mem] stage 1 epoch 1 step 2400: host RSS 3.35 GB, available 47.78 of 52.96 GB · GPU current 0.02 GB, peak 4.26 GB
+  [mem] stage 1 epoch 1 step 2600: host RSS 3.36 GB, available 47.78 of 52.96 GB · GPU current 0.02 GB, peak 4.26 GB
+  [mem] stage 1 epoch 1 step 2800: host RSS 3.37 GB, available 47.77 of 52.96 GB · GPU current 0.02 GB, peak 4.26 GB
+  [mem] stage 1 epoch 1 step 3000: host RSS 4.10 GB, available 47.04 of 52.96 GB · GPU current 0.02 GB, peak 7.99 GB
+  [mem] stage 1 epoch 1 step 3200: host RSS 4.11 GB, available 47.02 of 52.96 GB · GPU current 0.02 GB, peak 7.99 GB
+  [mem] stage 1 epoch 1 step 3400: host RSS 4.12 GB, available 47.02 of 52.96 GB · GPU current 0.02 GB, peak 7.99 GB
+  [mem] stage 1 epoch 1 step 3600: host RSS 4.14 GB, available 46.99 of 52.96 GB · GPU current 0.02 GB, peak 7.99 GB
+  [mem] stage 1 epoch 1 step 3800: host RSS 5.06 GB, available 46.06 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 4000: host RSS 5.03 GB, available 46.09 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 4200: host RSS 5.04 GB, available 46.08 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 4400: host RSS 5.05 GB, available 46.08 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 4600: host RSS 5.06 GB, available 46.07 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 4800: host RSS 5.07 GB, available 46.05 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 5000: host RSS 5.08 GB, available 46.02 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 5200: host RSS 5.09 GB, available 46.04 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 5400: host RSS 5.10 GB, available 46.04 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 1 step 5600: host RSS 5.10 GB, available 46.01 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 1: macro-F1 0.5190 | loss 1.1107  <- best
+  [mem] stage 1 epoch 1 end: host RSS 5.27 GB, available 45.87 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 800s - 141ms/step - accuracy: 0.4414 - loss: 1.2559
+Epoch 2/10
+  [mem] stage 1 epoch 2 step 1: host RSS 5.28 GB, available 45.86 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 200: host RSS 5.32 GB, available 45.82 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 400: host RSS 5.32 GB, available 45.82 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 600: host RSS 5.34 GB, available 45.80 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 800: host RSS 5.34 GB, available 45.78 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 1000: host RSS 5.34 GB, available 45.78 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 1200: host RSS 5.34 GB, available 45.78 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 1400: host RSS 5.34 GB, available 45.80 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 1600: host RSS 5.34 GB, available 45.80 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 1800: host RSS 5.34 GB, available 45.80 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 2000: host RSS 5.34 GB, available 45.78 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 2200: host RSS 5.34 GB, available 45.80 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 2400: host RSS 5.35 GB, available 45.77 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 2600: host RSS 5.35 GB, available 45.79 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 2800: host RSS 5.35 GB, available 45.78 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 3000: host RSS 5.35 GB, available 45.77 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 3200: host RSS 5.36 GB, available 45.77 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 3400: host RSS 5.36 GB, available 45.78 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 3600: host RSS 5.36 GB, available 45.77 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 3800: host RSS 5.36 GB, available 45.76 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 4000: host RSS 5.41 GB, available 45.72 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 4200: host RSS 5.41 GB, available 45.72 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 4400: host RSS 5.41 GB, available 45.72 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 4600: host RSS 5.41 GB, available 45.71 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 4800: host RSS 5.41 GB, available 45.72 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 5000: host RSS 5.41 GB, available 45.72 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 5200: host RSS 5.41 GB, available 45.72 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 5400: host RSS 5.41 GB, available 45.71 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 2 step 5600: host RSS 5.41 GB, available 45.72 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 2: macro-F1 0.5479 | loss 0.9557  <- best
+  [mem] stage 1 epoch 2 end: host RSS 5.48 GB, available 45.66 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 180s - 32ms/step - accuracy: 0.5405 - loss: 0.8865
+Epoch 3/10
+  [mem] stage 1 epoch 3 step 1: host RSS 5.48 GB, available 45.66 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 200: host RSS 5.49 GB, available 45.64 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 400: host RSS 5.52 GB, available 45.62 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 600: host RSS 5.54 GB, available 45.60 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 800: host RSS 5.54 GB, available 45.60 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 1000: host RSS 5.54 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 1200: host RSS 5.54 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 1400: host RSS 5.54 GB, available 45.60 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 1600: host RSS 5.54 GB, available 45.60 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 1800: host RSS 5.54 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 2000: host RSS 5.54 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 2200: host RSS 5.55 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 2400: host RSS 5.55 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 2600: host RSS 5.55 GB, available 45.60 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 2800: host RSS 5.55 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 3000: host RSS 5.55 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 3200: host RSS 5.55 GB, available 45.57 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 3400: host RSS 5.55 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 3600: host RSS 5.55 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 3800: host RSS 5.55 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 4000: host RSS 5.55 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 4200: host RSS 5.55 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 4400: host RSS 5.55 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 4600: host RSS 5.55 GB, available 45.57 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 4800: host RSS 5.55 GB, available 45.57 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 5000: host RSS 5.55 GB, available 45.59 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 5200: host RSS 5.55 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 5400: host RSS 5.55 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 3 step 5600: host RSS 5.55 GB, available 45.58 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 3: macro-F1 0.5617 | loss 0.9445  <- best
+  [mem] stage 1 epoch 3 end: host RSS 5.60 GB, available 45.53 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 180s - 32ms/step - accuracy: 0.5732 - loss: 0.7883
+Epoch 4/10
+  [mem] stage 1 epoch 4 step 1: host RSS 5.60 GB, available 45.53 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 200: host RSS 5.61 GB, available 45.52 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 400: host RSS 5.62 GB, available 45.51 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 600: host RSS 5.62 GB, available 45.51 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 800: host RSS 5.62 GB, available 45.51 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 1000: host RSS 5.63 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 1200: host RSS 5.63 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 1400: host RSS 5.63 GB, available 45.51 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 1600: host RSS 5.63 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 1800: host RSS 5.64 GB, available 45.49 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 2000: host RSS 5.64 GB, available 45.49 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 2200: host RSS 5.64 GB, available 45.48 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 2400: host RSS 5.64 GB, available 45.49 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 2600: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 2800: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 3000: host RSS 5.64 GB, available 45.51 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 3200: host RSS 5.64 GB, available 45.51 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 3400: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 3600: host RSS 5.64 GB, available 45.49 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 3800: host RSS 5.64 GB, available 45.49 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 4000: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 4200: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 4400: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 4600: host RSS 5.64 GB, available 45.51 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 4800: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 5000: host RSS 5.64 GB, available 45.49 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 5200: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 5400: host RSS 5.64 GB, available 45.50 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 4 step 5600: host RSS 5.64 GB, available 45.49 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 4: macro-F1 0.5523 | loss 0.9455
+  [mem] stage 1 epoch 4 end: host RSS 5.67 GB, available 45.47 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 181s - 32ms/step - accuracy: 0.6080 - loss: 0.7315
+Epoch 5/10
+  [mem] stage 1 epoch 5 step 1: host RSS 5.67 GB, available 45.47 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 200: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 400: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 600: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 800: host RSS 5.71 GB, available 45.41 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 1000: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 1200: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 1400: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 1600: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 1800: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 2000: host RSS 5.71 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 2200: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 2400: host RSS 5.72 GB, available 45.41 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 2600: host RSS 5.72 GB, available 45.42 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 2800: host RSS 5.72 GB, available 45.41 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 3000: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 3200: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 3400: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 3600: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 3800: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 4000: host RSS 5.72 GB, available 45.42 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 4200: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 4400: host RSS 5.72 GB, available 45.42 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 4600: host RSS 5.72 GB, available 45.42 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 4800: host RSS 5.72 GB, available 45.41 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 5000: host RSS 5.72 GB, available 45.41 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 5200: host RSS 5.72 GB, available 45.42 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 5400: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 5 step 5600: host RSS 5.72 GB, available 45.43 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 5: macro-F1 0.5517 | loss 1.0245
+  [mem] stage 1 epoch 5 end: host RSS 5.76 GB, available 45.38 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 184s - 32ms/step - accuracy: 0.6184 - loss: 0.6842
+Epoch 6/10
+  [mem] stage 1 epoch 6 step 1: host RSS 5.76 GB, available 45.38 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 200: host RSS 5.77 GB, available 45.37 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 400: host RSS 5.77 GB, available 45.37 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 600: host RSS 5.78 GB, available 45.37 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 800: host RSS 5.78 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 1000: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 1200: host RSS 5.79 GB, available 45.37 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 1400: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 1600: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 1800: host RSS 5.79 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 2000: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 2200: host RSS 5.79 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 2400: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 2600: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 2800: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 3000: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 3200: host RSS 5.79 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 3400: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 3600: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 3800: host RSS 5.79 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 4000: host RSS 5.79 GB, available 45.37 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 4200: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 4400: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 4600: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 4800: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 5000: host RSS 5.79 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 5200: host RSS 5.79 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 5400: host RSS 5.79 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 6 step 5600: host RSS 5.79 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 6: macro-F1 0.5898 | loss 0.8981  <- best
+  [mem] stage 1 epoch 6 end: host RSS 5.79 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 183s - 32ms/step - accuracy: 0.6267 - loss: 0.6573
+Epoch 7/10
+  [mem] stage 1 epoch 7 step 1: host RSS 5.79 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 200: host RSS 5.79 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 400: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 600: host RSS 5.80 GB, available 45.36 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 800: host RSS 5.80 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 1000: host RSS 5.84 GB, available 45.30 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 1200: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 1400: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 1600: host RSS 5.80 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 1800: host RSS 5.80 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 2000: host RSS 5.80 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 2200: host RSS 5.80 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 2400: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 2600: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 2800: host RSS 5.80 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 3000: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 3200: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 3400: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 3600: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 3800: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 4000: host RSS 5.80 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 4200: host RSS 5.80 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 4400: host RSS 5.80 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 4600: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 4800: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 5000: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 5200: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 5400: host RSS 5.80 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 7 step 5600: host RSS 5.80 GB, available 45.35 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 7: macro-F1 0.6371 | loss 0.8069  <- best
+  [mem] stage 1 epoch 7 end: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 182s - 32ms/step - accuracy: 0.6476 - loss: 0.6164
+Epoch 8/10
+  [mem] stage 1 epoch 8 step 1: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 200: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 400: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 600: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 800: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 1000: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 1200: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 1400: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 1600: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 1800: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 2000: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 2200: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 2400: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 2600: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 2800: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 3000: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 3200: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 3400: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 3600: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 3800: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 4000: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 4200: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 4400: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 4600: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 4800: host RSS 5.82 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 5000: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 5200: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 5400: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 8 step 5600: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 8: macro-F1 0.5840 | loss 0.9674
+  [mem] stage 1 epoch 8 end: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 180s - 32ms/step - accuracy: 0.6566 - loss: 0.5961
+Epoch 9/10
+  [mem] stage 1 epoch 9 step 1: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 200: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 400: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 600: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 800: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 1000: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 1200: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 1400: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 1600: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 1800: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 2000: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 2200: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 2400: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 2600: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 2800: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 3000: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 3200: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 3400: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 3600: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 3800: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 4000: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 4200: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 4400: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 4600: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 4800: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 5000: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 5200: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 5400: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 9 step 5600: host RSS 5.82 GB, available 45.34 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 9: macro-F1 0.5606 | loss 0.9634
+  [mem] stage 1 epoch 9 end: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 178s - 31ms/step - accuracy: 0.6448 - loss: 0.5921
+Epoch 10/10
+  [mem] stage 1 epoch 10 step 1: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 200: host RSS 5.82 GB, available 45.30 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 400: host RSS 5.82 GB, available 45.33 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 600: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 800: host RSS 5.82 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 1000: host RSS 5.83 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 1200: host RSS 5.83 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 1400: host RSS 5.83 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 1600: host RSS 5.83 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 1800: host RSS 5.83 GB, available 45.30 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 2000: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 2200: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 2400: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 2600: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 2800: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 3000: host RSS 5.84 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 3200: host RSS 5.84 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 3400: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 3600: host RSS 5.84 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 3800: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 4000: host RSS 5.87 GB, available 45.27 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 4200: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 4400: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 4600: host RSS 5.84 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 4800: host RSS 5.84 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 5000: host RSS 5.84 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 5200: host RSS 5.84 GB, available 45.32 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 5400: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [mem] stage 1 epoch 10 step 5600: host RSS 5.84 GB, available 45.31 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+  [val] stage 1 epoch 10: macro-F1 0.6048 | loss 0.8677
+  [mem] stage 1 epoch 10 end: host RSS 5.84 GB, available 45.30 of 52.96 GB · GPU current 0.02 GB, peak 8.20 GB
+5661/5661 - 180s - 32ms/step - accuracy: 0.6571 - loss: 0.5636
+
+--- Stage 2: unfreeze from block6a, AdamW lr=0.0001 cosine ---
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+  [mem] stage 2 epoch 1 step 1: host RSS 6.35 GB, available 44.81 of 52.96 GB · GPU current 0.06 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 200: host RSS 11.93 GB, available 39.23 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 400: host RSS 14.21 GB, available 36.93 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 600: host RSS 15.22 GB, available 35.93 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 800: host RSS 15.72 GB, available 35.42 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 1000: host RSS 16.12 GB, available 35.04 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 1200: host RSS 16.73 GB, available 34.42 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 1400: host RSS 17.35 GB, available 33.80 of 52.96 GB · GPU current 0.09 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 1600: host RSS 17.83 GB, available 33.33 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 1800: host RSS 18.21 GB, available 32.93 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 2000: host RSS 18.59 GB, available 32.56 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 2200: host RSS 19.06 GB, available 32.09 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 2400: host RSS 19.12 GB, available 32.03 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 2600: host RSS 19.39 GB, available 31.75 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 2800: host RSS 19.70 GB, available 31.46 of 52.96 GB · GPU current 0.08 GB, peak 8.20 GB
+  [mem] stage 2 epoch 1 step 3000: host RSS 20.22 GB, available 30.94 of 52.96 GB · GPU current 0.08 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 3200: host RSS 20.40 GB, available 30.74 of 52.96 GB · GPU current 0.08 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 3400: host RSS 20.45 GB, available 30.70 of 52.96 GB · GPU current 0.08 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 3600: host RSS 20.56 GB, available 30.59 of 52.96 GB · GPU current 0.09 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 3800: host RSS 20.64 GB, available 30.50 of 52.96 GB · GPU current 0.08 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 4000: host RSS 20.76 GB, available 30.39 of 52.96 GB · GPU current 0.09 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 4200: host RSS 20.98 GB, available 30.17 of 52.96 GB · GPU current 0.08 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 4400: host RSS 20.99 GB, available 30.17 of 52.96 GB · GPU current 0.08 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 4600: host RSS 21.19 GB, available 29.97 of 52.96 GB · GPU current 0.08 GB, peak 9.93 GB
+  [mem] stage 2 epoch 1 step 4800: host RSS 21.21 GB, available 29.95 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 1 step 5000: host RSS 21.21 GB, available 29.95 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 1 step 5200: host RSS 21.26 GB, available 29.89 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 1 step 5400: host RSS 21.30 GB, available 29.85 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 1 step 5600: host RSS 21.30 GB, available 29.86 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 1: macro-F1 0.6179 | loss 0.8780
+  [mem] stage 2 epoch 1 end: host RSS 20.03 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 1132s - 200ms/step - accuracy: 0.6504 - loss: 0.7089
+Epoch 2/30
+  [mem] stage 2 epoch 2 step 1: host RSS 20.03 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 200: host RSS 20.03 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 400: host RSS 20.03 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 600: host RSS 20.03 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 800: host RSS 20.03 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 1000: host RSS 20.03 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 1200: host RSS 20.03 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 1400: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 1600: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 1800: host RSS 20.04 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 2000: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 2200: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 2400: host RSS 20.04 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 2600: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 2800: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 3000: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 3200: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 3400: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 3600: host RSS 20.04 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 3800: host RSS 20.04 GB, available 31.12 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 4000: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 4200: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 4400: host RSS 20.04 GB, available 31.12 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 4600: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 4800: host RSS 20.04 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 5000: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 5200: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 5400: host RSS 20.04 GB, available 31.13 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 2 step 5600: host RSS 20.04 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 2: macro-F1 0.6553 | loss 0.7049  <- best
+  [mem] stage 2 epoch 2 end: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 261s - 46ms/step - accuracy: 0.7271 - loss: 0.4837
+Epoch 3/30
+  [mem] stage 2 epoch 3 step 1: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 200: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 400: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 600: host RSS 20.06 GB, available 31.09 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 800: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 1000: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 1200: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 1400: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 1600: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 1800: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 2000: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 2200: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 2400: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 2600: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 2800: host RSS 20.08 GB, available 31.09 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 3000: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 3200: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 3400: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 3600: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 3800: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 4000: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 4200: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 4400: host RSS 20.06 GB, available 31.09 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 4600: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 4800: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 5000: host RSS 20.06 GB, available 31.11 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 5200: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 5400: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 3 step 5600: host RSS 20.06 GB, available 31.10 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 3: macro-F1 0.7820 | loss 0.5664  <- best
+  [mem] stage 2 epoch 3 end: host RSS 20.11 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 259s - 46ms/step - accuracy: 0.7755 - loss: 0.3289
+Epoch 4/30
+  [mem] stage 2 epoch 4 step 1: host RSS 20.11 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 200: host RSS 20.12 GB, available 31.06 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 400: host RSS 20.12 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 600: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 1000: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 1200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 1400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 1600: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 1800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 2000: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 2200: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 2400: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 2600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 2800: host RSS 20.16 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 3000: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 3200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 3400: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 3600: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 3800: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 4000: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 4200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 4400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 4600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 4800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 5000: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 5200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 5400: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 4 step 5600: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 4: macro-F1 0.7345 | loss 0.5148
+  [mem] stage 2 epoch 4 end: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 256s - 45ms/step - accuracy: 0.8366 - loss: 0.2499
+Epoch 5/30
+  [mem] stage 2 epoch 5 step 1: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 1000: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 1200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 1400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 1600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 1800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 2000: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 2200: host RSS 20.13 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 2400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 2600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 2800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 3000: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 3200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 3400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 3600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 3800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 4000: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 4200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 4400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 4600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 4800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 5000: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 5200: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 5400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 5 step 5600: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 5: macro-F1 0.7545 | loss 0.4868
+  [mem] stage 2 epoch 5 end: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 260s - 46ms/step - accuracy: 0.8574 - loss: 0.2097
+Epoch 6/30
+  [mem] stage 2 epoch 6 step 1: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 400: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 600: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 1000: host RSS 20.13 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 1200: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 1400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 1600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 1800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 2000: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 2200: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 2400: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 2600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 2800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 3000: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 3200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 3400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 3600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 3800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 4000: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 4200: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 4400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 4600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 4800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 5000: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 5200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 5400: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 6 step 5600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 6: macro-F1 0.7956 | loss 0.4858  <- best
+  [mem] stage 2 epoch 6 end: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 258s - 46ms/step - accuracy: 0.8815 - loss: 0.1608
+Epoch 7/30
+  [mem] stage 2 epoch 7 step 1: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 200: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 400: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 600: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 1000: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 1200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 1400: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 1600: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 1800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 2000: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 2200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 2400: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 2600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 2800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 3000: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 3200: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 3400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 3600: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 3800: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 4000: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 4200: host RSS 20.13 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 4400: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 4600: host RSS 20.13 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 4800: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 5000: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 5200: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 5400: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 7 step 5600: host RSS 20.13 GB, available 31.05 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 7: macro-F1 0.8519 | loss 0.4401  <- best
+  [mem] stage 2 epoch 7 end: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 257s - 45ms/step - accuracy: 0.9113 - loss: 0.1239
+Epoch 8/30
+  [mem] stage 2 epoch 8 step 1: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 200: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 1000: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 1200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 1400: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 1600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 1800: host RSS 20.15 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 2000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 2200: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 2400: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 2600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 2800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 3000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 3200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 3400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 3600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 3800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 4000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 4200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 4400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 4600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 4800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 5000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 5200: host RSS 20.17 GB, available 31.01 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 5400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 8 step 5600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [val] stage 2 epoch 8: macro-F1 0.7677 | loss 0.5039
+  [mem] stage 2 epoch 8 end: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 259s - 46ms/step - accuracy: 0.9113 - loss: 0.1410
+Epoch 9/30
+  [mem] stage 2 epoch 9 step 1: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 800: host RSS 20.15 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 1000: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 1200: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 1400: host RSS 20.15 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 1600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 1800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 2000: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 2200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 2400: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 2600: host RSS 20.23 GB, available 30.96 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 2800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 3000: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 3200: host RSS 20.15 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 3400: host RSS 20.15 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 3600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 3800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 4000: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 4200: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 4400: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 4600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 4800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 5000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 5200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 5400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 9 step 5600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 9: macro-F1 0.8073 | loss 0.4848
+  [mem] stage 2 epoch 9 end: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 261s - 46ms/step - accuracy: 0.9343 - loss: 0.0928
+Epoch 10/30
+  [mem] stage 2 epoch 10 step 1: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 1000: host RSS 20.15 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 1200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 1400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 1600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 1800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 2000: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 2200: host RSS 20.15 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 2400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 2600: host RSS 20.15 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 2800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 3000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 3200: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 3400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 3600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 3800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 4000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 4200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 4400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 4600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 4800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 5000: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 5200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 5400: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 10 step 5600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 10: macro-F1 0.8352 | loss 0.4851
+  [mem] stage 2 epoch 10 end: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 258s - 46ms/step - accuracy: 0.9350 - loss: 0.0788
+Epoch 11/30
+  [mem] stage 2 epoch 11 step 1: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 1000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 1200: host RSS 20.15 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 1400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 1600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 1800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 2000: host RSS 20.17 GB, available 31.02 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 2200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 2400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 2600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 2800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 3000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 3200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 3400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 3600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 3800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 4000: host RSS 20.15 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 4200: host RSS 20.15 GB, available 31.04 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 4400: host RSS 20.15 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 4600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 4800: host RSS 20.15 GB, available 31.04 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 5000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 5200: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 5400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 11 step 5600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [val] stage 2 epoch 11: macro-F1 0.8372 | loss 0.5175
+  [mem] stage 2 epoch 11 end: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 258s - 46ms/step - accuracy: 0.9482 - loss: 0.0765
+Epoch 12/30
+  [mem] stage 2 epoch 12 step 1: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 200: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 400: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 1000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 1200: host RSS 20.15 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 1400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 1600: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 1800: host RSS 20.15 GB, available 31.02 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 2000: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 2200: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 2400: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 2600: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 2800: host RSS 20.15 GB, available 31.03 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 3000: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 3200: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 3400: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 3600: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 3800: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 4000: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 4200: host RSS 20.18 GB, available 30.98 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 4400: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 4600: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 4800: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 5000: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 5200: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 5400: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 12 step 5600: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 12: macro-F1 0.8511 | loss 0.5071
+  [mem] stage 2 epoch 12 end: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+5661/5661 - 258s - 46ms/step - accuracy: 0.9502 - loss: 0.0643
+Epoch 13/30
+  [mem] stage 2 epoch 13 step 1: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 200: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 400: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 600: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 800: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 1000: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 1200: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 1400: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 1600: host RSS 20.18 GB, available 31.01 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 1800: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 2000: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 2200: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 2400: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 2600: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 2800: host RSS 20.18 GB, available 31.00 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 3000: host RSS 20.25 GB, available 30.93 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 3200: host RSS 20.47 GB, available 30.70 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 3400: host RSS 20.47 GB, available 30.71 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 3600: host RSS 20.47 GB, available 30.71 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 3800: host RSS 20.47 GB, available 30.71 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 4000: host RSS 20.47 GB, available 30.72 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 4200: host RSS 20.47 GB, available 30.71 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 4400: host RSS 20.48 GB, available 30.70 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 4600: host RSS 20.48 GB, available 30.71 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 4800: host RSS 20.48 GB, available 30.70 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 5000: host RSS 20.48 GB, available 30.71 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 5200: host RSS 20.48 GB, available 30.70 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 5400: host RSS 20.48 GB, available 30.70 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 13 step 5600: host RSS 20.48 GB, available 30.72 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 13: macro-F1 0.8607 | loss 0.5373  <- best
+  [mem] stage 2 epoch 13 end: host RSS 20.48 GB, available 30.70 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 260s - 46ms/step - accuracy: 0.9611 - loss: 0.0607
+Epoch 14/30
+  [mem] stage 2 epoch 14 step 1: host RSS 20.48 GB, available 30.70 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 200: host RSS 20.48 GB, available 30.69 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 400: host RSS 20.50 GB, available 30.69 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 600: host RSS 20.50 GB, available 30.69 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 800: host RSS 20.50 GB, available 30.69 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 1000: host RSS 20.50 GB, available 30.69 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 1200: host RSS 20.50 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 1400: host RSS 20.50 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 1600: host RSS 20.50 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 1800: host RSS 20.50 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 2000: host RSS 20.50 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 2200: host RSS 20.50 GB, available 30.69 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 2400: host RSS 20.50 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 2600: host RSS 20.50 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 2800: host RSS 20.50 GB, available 30.69 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 3000: host RSS 20.50 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 3200: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 3400: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 3600: host RSS 20.54 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 3800: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 4000: host RSS 20.54 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 4200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 4400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 4600: host RSS 20.54 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 4800: host RSS 20.54 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 5000: host RSS 20.54 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 5200: host RSS 20.55 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 5400: host RSS 20.55 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 14 step 5600: host RSS 20.55 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 14: macro-F1 0.8601 | loss 0.5346
+  [mem] stage 2 epoch 14 end: host RSS 20.55 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 257s - 45ms/step - accuracy: 0.9604 - loss: 0.0656
+Epoch 15/30
+  [mem] stage 2 epoch 15 step 1: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 200: host RSS 20.52 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 400: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 600: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 800: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 1000: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 1200: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 1400: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 1600: host RSS 20.52 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 1800: host RSS 20.52 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 2000: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 2200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 2400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 2600: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 2800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 3000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 3200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 3400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 3600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 3800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 4000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 4200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 4400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 4600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 4800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 5000: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 5200: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 5400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 15 step 5600: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 15: macro-F1 0.8545 | loss 0.5825
+  [mem] stage 2 epoch 15 end: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 258s - 46ms/step - accuracy: 0.9677 - loss: 0.0456
+Epoch 16/30
+  [mem] stage 2 epoch 16 step 1: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 600: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 1000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 1200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 1400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 1600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 1800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 2000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 2200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 2400: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 2600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 2800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 3000: host RSS 20.52 GB, available 30.69 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 3200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 3400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 3600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 3800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 4000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 4200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 4400: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 4600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 4800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 5000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 5200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 5400: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 16 step 5600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [val] stage 2 epoch 16: macro-F1 0.8560 | loss 0.5725
+  [mem] stage 2 epoch 16 end: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 259s - 46ms/step - accuracy: 0.9687 - loss: 0.0524
+Epoch 17/30
+  [mem] stage 2 epoch 17 step 1: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 200: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 400: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 1000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 1200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 1400: host RSS 20.59 GB, available 30.60 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 1600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 1800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 2000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 2200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 2400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 2600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 2800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 3000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 3200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 3400: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 3600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 3800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 4000: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 4200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 4400: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 4600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 4800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 5000: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 5200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 5400: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 17 step 5600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 17: macro-F1 0.8646 | loss 0.5748  <- best
+  [mem] stage 2 epoch 17 end: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 257s - 45ms/step - accuracy: 0.9717 - loss: 0.0435
+Epoch 18/30
+  [mem] stage 2 epoch 18 step 1: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 200: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 1000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 1200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 1400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 1600: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 1800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 2000: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 2200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 2400: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 2600: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 2800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 3000: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 3200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 3400: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 3600: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 3800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 4000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 4200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 4400: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 4600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 4800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 5000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 5200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 5400: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 18 step 5600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 18: macro-F1 0.8746 | loss 0.5925  <- best
+  [mem] stage 2 epoch 18 end: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 258s - 46ms/step - accuracy: 0.9717 - loss: 0.0561
+Epoch 19/30
+  [mem] stage 2 epoch 19 step 1: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 1000: host RSS 20.61 GB, available 30.58 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 1200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 1400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 1600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 1800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 2000: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 2200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 2400: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 2600: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 2800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 3000: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 3200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 3400: host RSS 20.52 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 3600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 3800: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 4000: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 4200: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 4400: host RSS 20.52 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 4600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 4800: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 5000: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 5200: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 5400: host RSS 20.52 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 19 step 5600: host RSS 20.52 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 19: macro-F1 0.8580 | loss 0.6187
+  [mem] stage 2 epoch 19 end: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 255s - 45ms/step - accuracy: 0.9762 - loss: 0.0427
+Epoch 20/30
+  [mem] stage 2 epoch 20 step 1: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 1000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 1200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 1400: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 1600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 1800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 2000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 2200: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 2400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 2600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 2800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 3000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 3200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 3400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 3600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 3800: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 4000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 4200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 4400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 4600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 4800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 5000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 5200: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 5400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 20 step 5600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [val] stage 2 epoch 20: macro-F1 0.8628 | loss 0.6830
+  [mem] stage 2 epoch 20 end: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+5661/5661 - 255s - 45ms/step - accuracy: 0.9762 - loss: 0.0496
+Epoch 21/30
+  [mem] stage 2 epoch 21 step 1: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 1000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 1200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 1400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 1600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 1800: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 2000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 2200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 2400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 2600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 2800: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 3000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 3200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 3400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 3600: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 3800: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 4000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 4200: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 4400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 4600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 4800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 5000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 5200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 5400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 21 step 5600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 21: macro-F1 0.8620 | loss 0.6610
+  [mem] stage 2 epoch 21 end: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 255s - 45ms/step - accuracy: 0.9769 - loss: 0.0562
+Epoch 22/30
+  [mem] stage 2 epoch 22 step 1: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 1000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 1200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 1400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 1600: host RSS 20.56 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 1800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 2000: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 2200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 2400: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 2600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 2800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 3000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 3200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 3400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 3600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 3800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 4000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 4200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 4400: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 4600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 4800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 5000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 5200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 5400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 22 step 5600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 22: macro-F1 0.8653 | loss 0.6526
+  [mem] stage 2 epoch 22 end: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 258s - 46ms/step - accuracy: 0.9799 - loss: 0.0502
+Epoch 23/30
+  [mem] stage 2 epoch 23 step 1: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 800: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 1000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 1200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 1400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 1600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 1800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 2000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 2200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 2400: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 2600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 2800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 3000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 3200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 3400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 3600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 3800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 4000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 4200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 4400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 4600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 4800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 5000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 5200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 5400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 23 step 5600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 23: macro-F1 0.8556 | loss 0.7000
+  [mem] stage 2 epoch 23 end: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 257s - 45ms/step - accuracy: 0.9837 - loss: 0.0545
+Epoch 24/30
+  [mem] stage 2 epoch 24 step 1: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 200: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 400: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 1000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 1200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 1400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 1600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 1800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 2000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 2200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 2400: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 2600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 2800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 3000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 3200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 3400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 3600: host RSS 20.56 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 3800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 4000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 4200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 4400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 4600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 4800: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 5000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 5200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 5400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 24 step 5600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 24: macro-F1 0.8622 | loss 0.6822
+  [mem] stage 2 epoch 24 end: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 257s - 45ms/step - accuracy: 0.9800 - loss: 0.0469
+Epoch 25/30
+  [mem] stage 2 epoch 25 step 1: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 400: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 800: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 1000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 1200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 1400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 1600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 1800: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 2000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 2200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 2400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 2600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 2800: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 3000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 3200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 3400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 3600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 3800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 4000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 4200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 4400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 4600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 4800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 5000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 5200: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 5400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 25 step 5600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 25: macro-F1 0.8630 | loss 0.7093
+  [mem] stage 2 epoch 25 end: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 258s - 46ms/step - accuracy: 0.9848 - loss: 0.0536
+Epoch 26/30
+  [mem] stage 2 epoch 26 step 1: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 1000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 1200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 1400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 1600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 1800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 2000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 2200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 2400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 2600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 2800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 3000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 3200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 3400: host RSS 20.56 GB, available 30.63 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 3600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 3800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 4000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 4200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 4400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 4600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 4800: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 5000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 5200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 5400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 26 step 5600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.07 GB, peak 10.48 GB
+  [val] stage 2 epoch 26: macro-F1 0.8654 | loss 0.7060
+  [mem] stage 2 epoch 26 end: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 260s - 46ms/step - accuracy: 0.9864 - loss: 0.0547
+Epoch 27/30
+  [mem] stage 2 epoch 27 step 1: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 1000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 1200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 1400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 1600: host RSS 20.56 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 1800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 2000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 2200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 2400: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 2600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 2800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 3000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 3200: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 3400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 3600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 3800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 4000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 4200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 4400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 4600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 4800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 5000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 5200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 5400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 27 step 5600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 27: macro-F1 0.8651 | loss 0.7243
+  [mem] stage 2 epoch 27 end: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 259s - 46ms/step - accuracy: 0.9857 - loss: 0.0583
+Epoch 28/30
+  [mem] stage 2 epoch 28 step 1: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 1000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 1200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 1400: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 1600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 1800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 2000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 2200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 2400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 2600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 2800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 3000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 3200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 3400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 3600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 3800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 4000: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 4200: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 4400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 4600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 4800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 5000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 5200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 5400: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 28 step 5600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 28: macro-F1 0.8653 | loss 0.7295
+  [mem] stage 2 epoch 28 end: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 259s - 46ms/step - accuracy: 0.9864 - loss: 0.0677
+Epoch 29/30
+  [mem] stage 2 epoch 29 step 1: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 800: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 1000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 1200: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 1400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 1600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 1800: host RSS 20.54 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 2000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 2200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 2400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 2600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 2800: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 3000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 3200: host RSS 20.54 GB, available 30.68 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 3400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 3600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 3800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 4000: host RSS 20.55 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 4200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 4400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 4600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 4800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 5000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 5200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 5400: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 29 step 5600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 29: macro-F1 0.8648 | loss 0.7315
+  [mem] stage 2 epoch 29 end: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.09 GB, peak 10.48 GB
+5661/5661 - 257s - 45ms/step - accuracy: 0.9875 - loss: 0.0478
+Epoch 30/30
+  [mem] stage 2 epoch 30 step 1: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 400: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 1000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 1200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 1400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 1600: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 1800: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 2000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 2200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 2400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 2600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 2800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 3000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 3200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 3400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 3600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 3800: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 4000: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 4200: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 4400: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 4600: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 4800: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 5000: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 5200: host RSS 20.54 GB, available 30.65 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 5400: host RSS 20.54 GB, available 30.66 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [mem] stage 2 epoch 30 step 5600: host RSS 20.54 GB, available 30.67 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+  [val] stage 2 epoch 30: macro-F1 0.8665 | loss 0.7335
+  [mem] stage 2 epoch 30 end: host RSS 20.54 GB, available 30.64 of 52.96 GB · GPU current 0.08 GB, peak 10.48 GB
+5661/5661 - 257s - 45ms/step - accuracy: 0.9864 - loss: 0.0478
+[*] Selected: stage 2 epoch 18 (val macro-F1 0.8746)
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+[*] Logit adjustment: tau = -0.75 (val macro-F1 0.8757) -> test macro-F1 0.8574
+
+train.py v3.21 | fixed (split column) | gray | EfficientNetV2B0 | native size | aug 1 | seed 3 | selected stage 2 epoch 18
+GPU NVIDIA L4, 23034 MiB | started 2026-12-15 18:52:17 UTC | finished 2026-12-15 21:59:34 UTC | 187.3 min
+
+                         n     Acc  BalAcc   P-mac   R-mac  F1-mac    F1-w     MCC   Kappa     AUC  PR-AUC
+val                   1887  0.8961  0.8638  0.8879  0.8638  0.8746  0.8955  0.8557  0.8544  0.9642  0.8928
+test                  1886  0.8908  0.8379  0.8723  0.8379  0.8537  0.8903  0.8480  0.8470  0.9557  0.8760
+test_logit_adjusted   1886  0.8929  0.8249  0.8977  0.8249  0.8574  0.8920  0.8510  0.8486  0.9542  0.8748
+
+Malware detection (malware = positive, benign = negative)
+                         DR     FPR     FNR    Prec      F1     Acc     AUC
+val                  0.9947  0.0947  0.0053  0.9894  0.9921  0.9857  0.9958
+test                 0.9917  0.0632  0.0083  0.9929  0.9923  0.9862  0.9981
+test_logit_adjusted  0.9941  0.0789  0.0059  0.9912  0.9926  0.9867  0.9984
+
+              precision    recall  f1-score   support
+
+    backdoor     0.9299    0.9197    0.9248       274
+      benign     0.9271    0.9368    0.9319       190
+  downloader     0.7846    0.6892    0.7338        74
+     dropper     0.8571    0.7500    0.8000        16
+  ransomware     0.8983    0.8983    0.8983        59
+      trojan     0.8616    0.9212    0.8904       838
+       virus     0.7778    0.7500    0.7636        28
+        worm     0.9420    0.8378    0.8869       407
+
+    accuracy                         0.8908      1886
+   macro avg     0.8723    0.8379    0.8537      1886
+weighted avg     0.8923    0.8908    0.8903      1886
+
+confusion matrix (rows = true, columns = predicted)
+            backdo  benign  downlo  droppe  ransom  trojan   virus    worm
+backdoor       252       1       0       0       0      18       0       3
+benign           0     178       0       1       0       8       3       0
+downloader       1       0      51       0       0      22       0       0
+dropper          0       0       0      12       0       4       0       0
+ransomware       0       0       0       0      53       6       0       0
+trojan          14      11      14       1       6     772       3      17
+virus            0       0       0       0       0       6      21       1
+worm             4       2       0       0       0      60       0     341
+[+] Done after 187.3 min: /content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/Ablation/Bodmas8_EfficientNetV2B0_Random_GrayNative_NoAugment/results_Bodmas8_EfficientNetV2B0_Random_GrayNative_NoAugment_seed3

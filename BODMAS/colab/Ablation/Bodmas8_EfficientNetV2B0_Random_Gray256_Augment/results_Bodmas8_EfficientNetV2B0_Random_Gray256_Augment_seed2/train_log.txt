@@ -1,0 +1,185 @@
+/usr/bin/python3 -u /content/drive/MyDrive/IA_Thesis_G5_V2/code/train.py --protocol fixed --manifest /content/image/master_dataset_manifest_seed2.csv --data-root /content/image --image gray256 --image-dir bodmas_gray256 --arch EfficientNetV2B0 --seed 2 --out-dir /content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/Ablation/Bodmas8_EfficientNetV2B0_Random_Gray256_Augment/results_Bodmas8_EfficientNetV2B0_Random_Gray256_Augment_seed2
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797135428.292851   10867 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797135431.609792   10867 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+GPU: NVIDIA L4, 23034 MiB | started 2026-12-13 04:17:13 UTC
+[*] data: manifest master_dataset_manifest_seed2.csv, column split
+[*] class balancing by augmentation (train only): classes with fewer train images than the mean of the classes (707.6) = benign 570 -> 2516 (cut by the limit), downloader 223 -> 1784, dropper 45 -> 360, ransomware 177 -> 1416, virus 85 -> 680 | limit 2516 | identical images dropped 0
+[*] fixed (split column): train 11317 | val 1887 | test 1886
+[*] class weight: backdoor=1.72, benign=0.56, downloader=0.79, dropper=3.93, ransomware=1.00, trojan=0.56, virus=2.08, worm=1.16
+[*] augmentation (train only): 1 = 100% g(0, 0) original
+
+--- Stage 1: head only, Adam lr=0.001 ---
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/10
+  [val] stage 1 epoch 1: macro-F1 0.5727 | loss 0.9392  <- best
+708/708 - 62s - 87ms/step - accuracy: 0.6667 - loss: 0.9507
+Epoch 2/10
+  [val] stage 1 epoch 2: macro-F1 0.6654 | loss 0.7699  <- best
+708/708 - 9s - 13ms/step - accuracy: 0.7513 - loss: 0.6599
+Epoch 3/10
+  [val] stage 1 epoch 3: macro-F1 0.6347 | loss 0.7822
+708/708 - 9s - 13ms/step - accuracy: 0.7826 - loss: 0.5734
+Epoch 4/10
+  [val] stage 1 epoch 4: macro-F1 0.5925 | loss 0.9047
+708/708 - 9s - 13ms/step - accuracy: 0.7986 - loss: 0.5274
+Epoch 5/10
+  [val] stage 1 epoch 5: macro-F1 0.6270 | loss 0.7838
+708/708 - 9s - 13ms/step - accuracy: 0.8075 - loss: 0.4895
+Epoch 6/10
+  [val] stage 1 epoch 6: macro-F1 0.6889 | loss 0.6673  <- best
+708/708 - 9s - 13ms/step - accuracy: 0.8190 - loss: 0.4616
+Epoch 7/10
+  [val] stage 1 epoch 7: macro-F1 0.6284 | loss 0.7957
+708/708 - 9s - 13ms/step - accuracy: 0.8280 - loss: 0.4353
+Epoch 8/10
+  [val] stage 1 epoch 8: macro-F1 0.6543 | loss 0.7539
+708/708 - 9s - 13ms/step - accuracy: 0.8263 - loss: 0.4310
+Epoch 9/10
+  [val] stage 1 epoch 9: macro-F1 0.6591 | loss 0.7131
+708/708 - 9s - 13ms/step - accuracy: 0.8333 - loss: 0.4115
+Epoch 10/10
+  [val] stage 1 epoch 10: macro-F1 0.6849 | loss 0.6838
+708/708 - 9s - 13ms/step - accuracy: 0.8329 - loss: 0.4060
+
+--- Stage 2: unfreeze from block6a, AdamW lr=0.0001 cosine ---
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+  [val] stage 2 epoch 1: macro-F1 0.7049 | loss 0.5925  <- best
+708/708 - 66s - 93ms/step - accuracy: 0.8342 - loss: 0.4214
+Epoch 2/30
+  [val] stage 2 epoch 2: macro-F1 0.7313 | loss 0.5216  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.8964 - loss: 0.2351
+Epoch 3/30
+  [val] stage 2 epoch 3: macro-F1 0.7389 | loss 0.5595  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9233 - loss: 0.1699
+Epoch 4/30
+  [val] stage 2 epoch 4: macro-F1 0.7633 | loss 0.5482  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9440 - loss: 0.1139
+Epoch 5/30
+  [val] stage 2 epoch 5: macro-F1 0.7658 | loss 0.5969  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9574 - loss: 0.0877
+Epoch 6/30
+  [val] stage 2 epoch 6: macro-F1 0.7919 | loss 0.6014  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9594 - loss: 0.0867
+Epoch 7/30
+  [val] stage 2 epoch 7: macro-F1 0.8012 | loss 0.6046  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9655 - loss: 0.0721
+Epoch 8/30
+  [val] stage 2 epoch 8: macro-F1 0.8214 | loss 0.5781  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9723 - loss: 0.0539
+Epoch 9/30
+  [val] stage 2 epoch 9: macro-F1 0.8072 | loss 0.5775
+708/708 - 12s - 18ms/step - accuracy: 0.9756 - loss: 0.0484
+Epoch 10/30
+  [val] stage 2 epoch 10: macro-F1 0.8057 | loss 0.5759
+708/708 - 13s - 18ms/step - accuracy: 0.9777 - loss: 0.0504
+Epoch 11/30
+  [val] stage 2 epoch 11: macro-F1 0.8091 | loss 0.6298
+708/708 - 13s - 18ms/step - accuracy: 0.9773 - loss: 0.0426
+Epoch 12/30
+  [val] stage 2 epoch 12: macro-F1 0.7912 | loss 0.6780
+708/708 - 13s - 18ms/step - accuracy: 0.9815 - loss: 0.0340
+Epoch 13/30
+  [val] stage 2 epoch 13: macro-F1 0.8224 | loss 0.7288  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9852 - loss: 0.0283
+Epoch 14/30
+  [val] stage 2 epoch 14: macro-F1 0.8088 | loss 0.7509
+708/708 - 12s - 18ms/step - accuracy: 0.9859 - loss: 0.0285
+Epoch 15/30
+  [val] stage 2 epoch 15: macro-F1 0.8096 | loss 0.7028
+708/708 - 12s - 17ms/step - accuracy: 0.9850 - loss: 0.0289
+Epoch 16/30
+  [val] stage 2 epoch 16: macro-F1 0.8214 | loss 0.7535
+708/708 - 12s - 18ms/step - accuracy: 0.9887 - loss: 0.0208
+Epoch 17/30
+  [val] stage 2 epoch 17: macro-F1 0.8247 | loss 0.7023  <- best
+708/708 - 12s - 18ms/step - accuracy: 0.9882 - loss: 0.0222
+Epoch 18/30
+  [val] stage 2 epoch 18: macro-F1 0.8129 | loss 0.7173
+708/708 - 12s - 18ms/step - accuracy: 0.9892 - loss: 0.0253
+Epoch 19/30
+  [val] stage 2 epoch 19: macro-F1 0.8267 | loss 0.7773  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9925 - loss: 0.0136
+Epoch 20/30
+  [val] stage 2 epoch 20: macro-F1 0.8229 | loss 0.8339
+708/708 - 13s - 18ms/step - accuracy: 0.9941 - loss: 0.0110
+Epoch 21/30
+  [val] stage 2 epoch 21: macro-F1 0.8280 | loss 0.8563  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9944 - loss: 0.0102
+Epoch 22/30
+  [val] stage 2 epoch 22: macro-F1 0.8278 | loss 0.8907
+708/708 - 12s - 18ms/step - accuracy: 0.9948 - loss: 0.0091
+Epoch 23/30
+  [val] stage 2 epoch 23: macro-F1 0.8227 | loss 0.9005
+708/708 - 12s - 17ms/step - accuracy: 0.9964 - loss: 0.0080
+Epoch 24/30
+  [val] stage 2 epoch 24: macro-F1 0.8326 | loss 0.9004  <- best
+708/708 - 12s - 17ms/step - accuracy: 0.9967 - loss: 0.0060
+Epoch 25/30
+  [val] stage 2 epoch 25: macro-F1 0.8319 | loss 0.9429
+708/708 - 12s - 17ms/step - accuracy: 0.9981 - loss: 0.0043
+Epoch 26/30
+  [val] stage 2 epoch 26: macro-F1 0.8323 | loss 0.9762
+708/708 - 12s - 18ms/step - accuracy: 0.9989 - loss: 0.0031
+Epoch 27/30
+  [val] stage 2 epoch 27: macro-F1 0.8310 | loss 0.9921
+708/708 - 12s - 18ms/step - accuracy: 0.9989 - loss: 0.0025
+Epoch 28/30
+  [val] stage 2 epoch 28: macro-F1 0.8329 | loss 1.0017  <- best
+708/708 - 13s - 18ms/step - accuracy: 0.9993 - loss: 0.0019
+Epoch 29/30
+  [val] stage 2 epoch 29: macro-F1 0.8316 | loss 1.0108
+708/708 - 12s - 18ms/step - accuracy: 0.9995 - loss: 0.0014
+Epoch 30/30
+  [val] stage 2 epoch 30: macro-F1 0.8319 | loss 1.0145
+708/708 - 12s - 18ms/step - accuracy: 0.9989 - loss: 0.0020
+[*] Selected: stage 2 epoch 28 (val macro-F1 0.8329)
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:3001: UserWarning: The y_pred values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+[*] Logit adjustment: tau = -0.5 (val macro-F1 0.8344) -> test macro-F1 0.8133
+
+train.py v3.21 | fixed (split column) | gray256 | EfficientNetV2B0 | 256px | aug 1 | seed 2 | selected stage 2 epoch 28
+GPU NVIDIA L4, 23034 MiB | started 2026-12-13 04:17:13 UTC | finished 2026-12-13 04:27:10 UTC | 10.0 min
+
+                         n     Acc  BalAcc   P-mac   R-mac  F1-mac    F1-w     MCC   Kappa     AUC  PR-AUC
+val                   1887  0.8723  0.8277  0.8402  0.8277  0.8329  0.8717  0.8234  0.8234  0.9690  0.8661
+test                  1886  0.8749  0.7973  0.8331  0.7973  0.8120  0.8744  0.8269  0.8269  0.9635  0.8489
+test_logit_adjusted   1886  0.8743  0.7972  0.8361  0.7972  0.8133  0.8738  0.8261  0.8260  0.9624  0.8492
+
+Malware detection (malware = positive, benign = negative)
+                         DR     FPR     FNR    Prec      F1     Acc     AUC
+val                  0.9841  0.0684  0.0159  0.9923  0.9882  0.9788  0.9946
+test                 0.9829  0.0895  0.0171  0.9899  0.9864  0.9756  0.9943
+test_logit_adjusted  0.9829  0.0842  0.0171  0.9905  0.9867  0.9761  0.9944
+
+              precision    recall  f1-score   support
+
+    backdoor     0.9307    0.9307    0.9307       274
+      benign     0.8564    0.9105    0.8827       190
+  downloader     0.7703    0.7703    0.7703        74
+     dropper     0.8182    0.5625    0.6667        16
+  ransomware     0.9286    0.8814    0.9043        59
+      trojan     0.8804    0.8699    0.8752       838
+       virus     0.6154    0.5714    0.5926        28
+        worm     0.8651    0.8821    0.8735       407
+
+    accuracy                         0.8749      1886
+   macro avg     0.8331    0.7973    0.8120      1886
+weighted avg     0.8747    0.8749    0.8744      1886
+
+confusion matrix (rows = true, columns = predicted)
+            backdo  benign  downlo  droppe  ransom  trojan   virus    worm
+backdoor       255       4       0       0       0      12       0       3
+benign           0     173       0       0       1      12       2       2
+downloader       0       0      57       0       0      17       0       0
+dropper          1       0       0       9       0       5       0       1
+ransomware       0       0       0       0      52       6       0       1
+trojan          15      19      16       2       3     729       6      48
+virus            0       3       0       0       0       8      16       1
+worm             3       3       1       0       0      39       2     359
+[+] Done after 10.0 min: /content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/Ablation/Bodmas8_EfficientNetV2B0_Random_Gray256_Augment/results_Bodmas8_EfficientNetV2B0_Random_Gray256_Augment_seed2

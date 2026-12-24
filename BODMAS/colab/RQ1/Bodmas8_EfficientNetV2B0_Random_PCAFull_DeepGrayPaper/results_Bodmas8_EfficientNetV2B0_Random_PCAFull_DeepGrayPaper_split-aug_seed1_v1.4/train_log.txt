@@ -1,0 +1,68 @@
+/usr/bin/python3 -u /content/drive/MyDrive/IA_Thesis_G5_V2/code/train_deepgray.py --order split-aug --data-root /content/image --image gray --image-dir bodmas_pca_full --src-size 512 --seed 1 --data-seed 1 --out-dir /content/drive/MyDrive/IA_Thesis_G5_V2/BODMAS/colab/RQ1/Bodmas8_EfficientNetV2B0_Random_PCAFull_DeepGrayPaper/results_Bodmas8_EfficientNetV2B0_Random_PCAFull_DeepGrayPaper_split-aug_seed1_v1.4
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797245683.992162   23363 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797245687.391403   23363 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+GPU: NVIDIA L4, 23034 MiB | started 2026-12-14 10:54:49 UTC
+[*] data: 25564 files in 8 classes from the image folder bodmas_pca_full (no manifest)
+[*] order split-aug: the split, then augmentation of the train part only (train.py)
+[*] split: files cut down to the class counts of the paper, then random split made by the script (ratio 0.6 / 0.2 / 0.2 inside every class, seed 1), then augmentation of the train part
+[*] class counts of the paper (train part (paper count x 0.6)): class  files -> kept -> images (target)
+      backdoor       2274 ->  2274 ->  1365 (1365)
+      benign          970 ->   970 ->  1683 (1683)
+      downloader      529 ->   529 ->  1383 (1383)
+      dropper         367 ->   367 ->  1355 (1355)
+      ransomware      421 ->   421 ->  1342 (1342)
+      trojan        15674 ->  3020 ->  1812 (1812)
+      virus           192 ->   192 ->   757 (757)
+      worm           5137 ->  3010 ->  1806 (1806)
+[*] class balancing by augmentation (train only): classes with fewer images than their count in the paper (Figure 2) = backdoor 1364 -> 1365, benign 582 -> 1683, downloader 317 -> 1383, dropper 221 -> 1355, ransomware 253 -> 1342, virus 116 -> 757 | limit {'trojan': 1812, 'worm': 1806, 'backdoor': 1365, 'dropper': 1355, 'ransomware': 1342, 'benign': 1683, 'downloader': 1383, 'virus': 757}
+[*] files with a version in more than one part: 0 | val / test images whose file is also in train: 0 / 0
+[*] fixed (split made by the script): train 11503 | val 2156 | test 2156
+[*] class weight: backdoor=1.00, benign=1.00, downloader=1.00, dropper=1.00, ransomware=1.00, trojan=1.00, virus=1.00, worm=1.00
+
+--- Stage 1: backbone frozen, Conv2D and head trained, SGD lr=0.01 (x0.2 after 2 epochs without a better val macro-F1) momentum=0.9, 50 epochs ---
+/usr/local/lib/python3.13/dist-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/50
+E0000 00:00:1797245714.906091   23474 cuda_timer.cc:87] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E0000 00:00:1797245722.783560   23474 cuda_timer.cc:87] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E0000 00:00:1797245798.304472   23475 cuda_timer.cc:87] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E0000 00:00:1797245807.369825   23475 cuda_timer.cc:87] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E0000 00:00:1797245833.869760   23474 cuda_timer.cc:87] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E0000 00:00:1797245835.343223   23474 cuda_timer.cc:87] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+  [val] stage 1 epoch 1: macro-F1 0.3624 | loss 1.4202 | lr 0.01  <- best
+719/719 - 147s - 204ms/step - accuracy: 0.4372 - loss: 1.4662
+Epoch 2/50
+  [val] stage 1 epoch 2: macro-F1 0.4948 | loss 1.2202 | lr 0.01  <- best
+719/719 - 61s - 85ms/step - accuracy: 0.5364 - loss: 1.2443
+Epoch 3/50
+  [val] stage 1 epoch 3: macro-F1 0.5207 | loss 1.1237 | lr 0.01  <- best
+719/719 - 61s - 85ms/step - accuracy: 0.5769 - loss: 1.1448
+Epoch 4/50
+  [val] stage 1 epoch 4: macro-F1 0.5158 | loss 1.0840 | lr 0.01
+719/719 - 61s - 85ms/step - accuracy: 0.6040 - loss: 1.0735
+Epoch 5/50
+  [val] stage 1 epoch 5: macro-F1 0.5639 | loss 1.0582 | lr 0.01  <- best
+719/719 - 61s - 85ms/step - accuracy: 0.6260 - loss: 1.0168
+Epoch 6/50
+  [val] stage 1 epoch 6: macro-F1 0.5503 | loss 1.0709 | lr 0.01
+719/719 - 61s - 85ms/step - accuracy: 0.6340 - loss: 0.9929
+Epoch 7/50
+  [val] stage 1 epoch 7: macro-F1 0.5469 | loss 1.0129 | lr 0.01
+  [val] learning rate 0.01 -> 0.002 (2 epochs without a better val macro-F1)
+719/719 - 61s - 85ms/step - accuracy: 0.6516 - loss: 0.9497
+Epoch 8/50
+  [val] stage 1 epoch 8: macro-F1 0.6222 | loss 0.9195 | lr 0.002  <- best
+719/719 - 61s - 85ms/step - accuracy: 0.6993 - loss: 0.8260
+Epoch 9/50
+  [val] stage 1 epoch 9: macro-F1 0.6263 | loss 0.9149 | lr 0.002  <- best
+719/719 - 61s - 85ms/step - accuracy: 0.7114 - loss: 0.8017
+Epoch 10/50
+  [val] stage 1 epoch 10: macro-F1 0.6289 | loss 0.9180 | lr 0.002  <- best
+719/719 - 61s - 85ms/step - accuracy: 0.7225 - loss: 0.7785
+Epoch 11/50
+  [val] stage 1 epoch 11: macro-F1 0.6248 | loss 0.8940 | lr 0.002
+719/719 - 61s - 85ms/step - accuracy: 0.7253 - loss: 0.7700
+Epoch 12/50

@@ -1,0 +1,423 @@
+{
+  "protocol": "fixed",
+  "repeat": null,
+  "fold": null,
+  "arch": "EfficientNetV2B0",
+  "sizes": {
+    "train": 11317,
+    "val": 1887,
+    "test": 1886
+  },
+  "augmentation": {
+    "config": "1",
+    "desc": "100% g(0, 0) original",
+    "probs": {
+      "I": 1.0,
+      "H": 0.0,
+      "V": 0.0,
+      "R180": 0.0,
+      "R90": 0.0,
+      "R270": 0.0,
+      "T": 0.0,
+      "Tp": 0.0
+    },
+    "p4m": {
+      "I": [
+        0,
+        0
+      ],
+      "H": [
+        1,
+        0
+      ],
+      "V": [
+        1,
+        2
+      ],
+      "R180": [
+        0,
+        2
+      ],
+      "R90": [
+        0,
+        1
+      ],
+      "R270": [
+        0,
+        3
+      ],
+      "T": [
+        1,
+        1
+      ],
+      "Tp": [
+        1,
+        3
+      ]
+    },
+    "balance": {
+      "threshold": "mean",
+      "rule": "classes with fewer train images than the mean of the classes (707.6)",
+      "classes": [
+        "benign",
+        "downloader",
+        "dropper",
+        "ransomware",
+        "virus"
+      ],
+      "cap": "largest",
+      "limit": 2516,
+      "data_seed": 42,
+      "transforms": [
+        "R90",
+        "R180",
+        "R270",
+        "H",
+        "T",
+        "V",
+        "Tp"
+      ],
+      "skipped_identical": 0,
+      "per_class": {
+        "benign": {
+          "originals": 570,
+          "new_without_cap": 3990,
+          "new_allowed": 1946,
+          "cut": true,
+          "train_after": 2516,
+          "new_made": 1946
+        },
+        "downloader": {
+          "originals": 223,
+          "new_without_cap": 1561,
+          "new_allowed": 1561,
+          "cut": false,
+          "train_after": 1784,
+          "new_made": 1561
+        },
+        "dropper": {
+          "originals": 45,
+          "new_without_cap": 315,
+          "new_allowed": 315,
+          "cut": false,
+          "train_after": 360,
+          "new_made": 315
+        },
+        "ransomware": {
+          "originals": 177,
+          "new_without_cap": 1239,
+          "new_allowed": 1239,
+          "cut": false,
+          "train_after": 1416,
+          "new_made": 1239
+        },
+        "virus": {
+          "originals": 85,
+          "new_without_cap": 595,
+          "new_allowed": 595,
+          "cut": false,
+          "train_after": 680,
+          "new_made": 595
+        }
+      }
+    }
+  },
+  "seed": 1,
+  "selected": {
+    "stage": 2,
+    "epoch": 15,
+    "val_macro_f1": 0.834657840855174
+  },
+  "val": {
+    "n": 1887,
+    "accuracy": 0.8786433492315845,
+    "balanced_accuracy": 0.8159147884997309,
+    "macro_precision": 0.85921454097641,
+    "macro_recall": 0.8159147884997309,
+    "macro_f1": 0.834657840855174,
+    "weighted_precision": 0.8821996095497939,
+    "weighted_recall": 0.8786433492315845,
+    "weighted_f1": 0.8780356804723802,
+    "mcc": 0.8313057552671443,
+    "cohen_kappa": 0.8294934239496707,
+    "top2_accuracy": 0.9560148383677796,
+    "log_loss": 0.8505452769715823,
+    "roc_auc_macro_ovr": 0.9529246584156178,
+    "pr_auc_macro": 0.8538868968943516,
+    "benign_vs_malware": {
+      "detection_rate": 0.9876252209781968,
+      "false_positive_rate": 0.08947368421052632,
+      "false_negative_rate": 0.012374779021803181,
+      "precision": 0.9899586532782044,
+      "f1": 0.9887905604719764,
+      "accuracy": 0.9798622151563328,
+      "roc_auc": 0.9932465961604069,
+      "tp": 1676,
+      "fn": 21,
+      "fp": 17,
+      "tn": 173
+    },
+    "per_class": {
+      "backdoor": {
+        "precision": 0.9182156133828996,
+        "recall": 0.9014598540145985,
+        "f1": 0.9097605893186004,
+        "support": 274,
+        "roc_auc": 0.9746437476525132
+      },
+      "benign": {
+        "precision": 0.8917525773195877,
+        "recall": 0.9105263157894737,
+        "f1": 0.9010416666666666,
+        "support": 190,
+        "roc_auc": 0.9932450454362187
+      },
+      "downloader": {
+        "precision": 0.8472222222222222,
+        "recall": 0.8243243243243243,
+        "f1": 0.8356164383561644,
+        "support": 74,
+        "roc_auc": 0.965616195345925
+      },
+      "dropper": {
+        "precision": 0.75,
+        "recall": 0.5625,
+        "f1": 0.6428571428571429,
+        "support": 16,
+        "roc_auc": 0.8390566541956174
+      },
+      "ransomware": {
+        "precision": 0.9272727272727272,
+        "recall": 0.864406779661017,
+        "f1": 0.8947368421052632,
+        "support": 59,
+        "roc_auc": 0.9905611393390943
+      },
+      "trojan": {
+        "precision": 0.8448087431693989,
+        "recall": 0.9224343675417661,
+        "f1": 0.8819167142042214,
+        "support": 838,
+        "roc_auc": 0.9385646291160351
+      },
+      "virus": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "support": 28,
+        "roc_auc": 0.9651886574963497
+      },
+      "worm": {
+        "precision": 0.9444444444444444,
+        "recall": 0.7916666666666666,
+        "f1": 0.8613333333333333,
+        "support": 408,
+        "roc_auc": 0.956521198743189
+      }
+    }
+  },
+  "test": {
+    "n": 1886,
+    "accuracy": 0.8934252386002121,
+    "balanced_accuracy": 0.8358207862215462,
+    "macro_precision": 0.8960946895254577,
+    "macro_recall": 0.8358207862215462,
+    "macro_f1": 0.8619585894413531,
+    "weighted_precision": 0.8966162209070824,
+    "weighted_recall": 0.8934252386002121,
+    "weighted_f1": 0.8928407598995151,
+    "mcc": 0.851762103376212,
+    "cohen_kappa": 0.8502008789119226,
+    "top2_accuracy": 0.968186638388123,
+    "log_loss": 0.668528930317713,
+    "roc_auc_macro_ovr": 0.9718580835170226,
+    "pr_auc_macro": 0.897042830314783,
+    "benign_vs_malware": {
+      "detection_rate": 0.9893867924528302,
+      "false_positive_rate": 0.05263157894736842,
+      "false_negative_rate": 0.01061320754716981,
+      "precision": 0.9940758293838863,
+      "f1": 0.991725768321513,
+      "accuracy": 0.985153764581124,
+      "roc_auc": 0.9908655039721946,
+      "tp": 1678,
+      "fn": 18,
+      "fp": 10,
+      "tn": 180
+    },
+    "per_class": {
+      "backdoor": {
+        "precision": 0.9586466165413534,
+        "recall": 0.9306569343065694,
+        "f1": 0.9444444444444444,
+        "support": 274,
+        "roc_auc": 0.9859787904584231
+      },
+      "benign": {
+        "precision": 0.9090909090909091,
+        "recall": 0.9473684210526315,
+        "f1": 0.9278350515463918,
+        "support": 190,
+        "roc_auc": 0.9908903301886791
+      },
+      "downloader": {
+        "precision": 0.7887323943661971,
+        "recall": 0.7567567567567568,
+        "f1": 0.7724137931034483,
+        "support": 74,
+        "roc_auc": 0.9609361016645784
+      },
+      "dropper": {
+        "precision": 0.8666666666666667,
+        "recall": 0.8125,
+        "f1": 0.8387096774193549,
+        "support": 16,
+        "roc_auc": 0.9971590909090909
+      },
+      "ransomware": {
+        "precision": 0.9433962264150944,
+        "recall": 0.847457627118644,
+        "f1": 0.8928571428571429,
+        "support": 59,
+        "roc_auc": 0.9903518781367993
+      },
+      "trojan": {
+        "precision": 0.8562019758507134,
+        "recall": 0.9307875894988067,
+        "f1": 0.8919382504288165,
+        "support": 838,
+        "roc_auc": 0.9545172985479786
+      },
+      "virus": {
+        "precision": 0.9,
+        "recall": 0.6428571428571429,
+        "f1": 0.75,
+        "support": 28,
+        "roc_auc": 0.9270336767645702
+      },
+      "worm": {
+        "precision": 0.9460227272727273,
+        "recall": 0.8181818181818182,
+        "f1": 0.8774703557312253,
+        "support": 407,
+        "roc_auc": 0.9679975014660613
+      }
+    }
+  },
+  "logit_adjust": {
+    "tau": -0.5,
+    "val_macro_f1": 0.8456089232105035,
+    "grid": {
+      "-1.0": 0.8405195313995243,
+      "-0.75": 0.8400185796933681,
+      "-0.5": 0.8456089232105035,
+      "-0.25": 0.8362109231741146,
+      "0.0": 0.834657840855174,
+      "0.25": 0.8306201919072884,
+      "0.5": 0.8253661751292862,
+      "0.75": 0.824286860287229,
+      "1.0": 0.8255440793604207,
+      "1.25": 0.824099581596893,
+      "1.5": 0.8151253389702771,
+      "1.75": 0.8070771124831544,
+      "2.0": 0.7997406788902959
+    }
+  },
+  "test_logit_adjusted": {
+    "n": 1886,
+    "accuracy": 0.8923647932131495,
+    "balanced_accuracy": 0.8305932564259406,
+    "macro_precision": 0.9025279755533853,
+    "macro_recall": 0.8305932564259406,
+    "macro_f1": 0.86047188031583,
+    "weighted_precision": 0.8961196934364333,
+    "weighted_recall": 0.8923647932131495,
+    "weighted_f1": 0.8917102003283927,
+    "mcc": 0.8502466485060265,
+    "cohen_kappa": 0.848576845892142,
+    "top2_accuracy": 0.9697773064687168,
+    "log_loss": 0.6802944813442263,
+    "roc_auc_macro_ovr": 0.9713646417618004,
+    "pr_auc_macro": 0.8958256231074048,
+    "benign_vs_malware": {
+      "detection_rate": 0.9882075471698113,
+      "false_positive_rate": 0.05263157894736842,
+      "false_negative_rate": 0.01179245283018868,
+      "precision": 0.9940688018979834,
+      "f1": 0.9911295091661738,
+      "accuracy": 0.9840933191940615,
+      "roc_auc": 0.9908205064548163,
+      "tp": 1676,
+      "fn": 20,
+      "fp": 10,
+      "tn": 180
+    },
+    "per_class": {
+      "backdoor": {
+        "precision": 0.9583333333333334,
+        "recall": 0.9233576642335767,
+        "f1": 0.9405204460966543,
+        "support": 274,
+        "roc_auc": 0.9858859647534006
+      },
+      "benign": {
+        "precision": 0.9,
+        "recall": 0.9473684210526315,
+        "f1": 0.9230769230769231,
+        "support": 190,
+        "roc_auc": 0.9908205064548162
+      },
+      "downloader": {
+        "precision": 0.7887323943661971,
+        "recall": 0.7567567567567568,
+        "f1": 0.7724137931034483,
+        "support": 74,
+        "roc_auc": 0.9603767674959728
+      },
+      "dropper": {
+        "precision": 0.8666666666666667,
+        "recall": 0.8125,
+        "f1": 0.8387096774193549,
+        "support": 16,
+        "roc_auc": 0.9967580213903743
+      },
+      "ransomware": {
+        "precision": 0.9615384615384616,
+        "recall": 0.847457627118644,
+        "f1": 0.9009009009009009,
+        "support": 59,
+        "roc_auc": 0.990092121009713
+      },
+      "trojan": {
+        "precision": 0.8544857768052516,
+        "recall": 0.931980906921241,
+        "f1": 0.8915525114155252,
+        "support": 838,
+        "roc_auc": 0.9541415401993113
+      },
+      "virus": {
+        "precision": 0.9444444444444444,
+        "recall": 0.6071428571428571,
+        "f1": 0.7391304347826086,
+        "support": 28,
+        "roc_auc": 0.9254959249577118
+      },
+      "worm": {
+        "precision": 0.9460227272727273,
+        "recall": 0.8181818181818182,
+        "f1": 0.8774703557312253,
+        "support": 407,
+        "roc_auc": 0.9673462878331033
+      }
+    }
+  },
+  "runtime_min": 27.8,
+  "started_utc": "2026-12-13T00:52:02+00:00",
+  "finished_utc": "2026-12-13T01:19:53+00:00",
+  "gpu": [
+    {
+      "name": "NVIDIA L4",
+      "memory_mib": 23034
+    }
+  ]
+}
