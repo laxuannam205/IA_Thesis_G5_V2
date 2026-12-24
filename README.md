@@ -2,8 +2,9 @@
 
 > **About this repository.** It mirrors the Google Drive folder `IA_Thesis_G5_V2` as of 2026-12-24: the code, the notebooks and the recorded results of every run
 > (`config.json`, `metrics.json`, `report.txt`, `history.csv`, `predictions_*.csv`, `image_list.csv`, `train_log.txt`, charts).
-> Not included: the trained checkpoints `best.keras` (41 files, 4.5 GB; 15 of them are over GitHub's 100 MB file limit) and the image sets named under
-> *Layout* (`dataset/`, `gray_images.zip`).
+> The trained checkpoints `best.keras` (41 files, 4.5 GB) are not in the file tree: they are attached to the release
+> [`checkpoints`](https://github.com/laxuannam205/IA_Thesis_G5_V2/releases/tag/checkpoints), one file per run and seed, named after its results folder.
+> The image sets named under *Layout* (`dataset/`, `gray_images.zip`) are not included. The Colab account names and ids in the notebook cell metadata are blanked.
 
 Copy of the Colab code of `IA_Thesis_G5` (2026-12-09) with two changes:
 
